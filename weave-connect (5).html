@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WeaveConnect – Handloom Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --s:#C8581A;--sd:#9B3E0E;--sl:#FDF0E8;--sm:#F0A06A;
+  --t:#1A6B5C;--tl:#E8F5F2;--tm:#4DA891;
+  --g:#C9920A;--gl:#FDF6E3;--gm:#F0C84A;
+  --cream:#FAF6F0;--ww:#FFFCF8;
+  --ink:#1A1208;--i2:#4A3728;--i3:#7A6558;--i4:#B0A090;
+  --bd:#E8D8C8;--bd2:#D4C0A8;
+  --r:12px;--rl:18px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+
+/* ── NAV ── */
+.nav{background:var(--ww);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.nl{display:flex;align-items:center;gap:10px;padding:14px 0;margin-right:auto;cursor:pointer}
+.nli{width:36px;height:36px;background:linear-gradient(135deg,var(--s),var(--g));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nlt{font-size:17px;font-weight:700;color:var(--s)}
+.nls{font-size:10px;color:var(--i3)}
+.nav-tabs{display:flex;gap:2px;flex-wrap:wrap}
+.nt{padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--i3);border:none;background:none;transition:all .2s}
+.nt:hover{background:var(--sl);color:var(--s)}
+.nt.on{background:var(--s);color:#fff}
+.nb{padding:8px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--s);color:var(--s);background:transparent;transition:all .2s;margin-left:12px}
+.nb:hover{background:var(--s);color:#fff}
+.cart-btn{position:relative;padding:8px 14px;border-radius:10px;background:var(--sl);border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--s);display:flex;align-items:center;gap:6px;transition:all .2s;margin-left:8px}
+.cart-btn:hover{background:var(--sm);color:#fff}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--s);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ── LOGIN SCREEN ── */
+.login-wrap{min-height:100vh;background:linear-gradient(135deg,#3D1A08 0%,#7A3010 45%,#C8581A 100%);display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.login-wrap::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23fff' fill-opacity='.04' d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E")}
+.login-card{background:var(--ww);border-radius:24px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);position:relative;z-index:1}
+.login-header{background:linear-gradient(135deg,var(--sd),var(--s));padding:32px 32px 28px;text-align:center;color:#fff}
+.login-logo{font-size:44px;margin-bottom:10px}
+.login-title{font-size:24px;font-weight:800;margin-bottom:4px}
+.login-sub{font-size:13px;opacity:.85}
+.login-body{padding:28px 32px}
+.login-tabs{display:flex;background:var(--cream);border-radius:12px;padding:4px;margin-bottom:24px}
+.login-tab{flex:1;padding:9px;border-radius:9px;border:none;background:transparent;font-size:13px;font-weight:600;cursor:pointer;color:var(--i3);transition:all .2s}
+.login-tab.on{background:#fff;color:var(--s);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.login-field{margin-bottom:14px}
+.login-field label{display:block;font-size:12px;font-weight:600;color:var(--i2);margin-bottom:5px}
+.login-field input{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px;outline:none;background:var(--cream);transition:border .2s;font-family:inherit}
+.login-field input:focus{border-color:var(--s);background:#fff}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.otp-box{width:52px;height:56px;border:2px solid var(--bd);border-radius:10px;text-align:center;font-size:22px;font-weight:700;outline:none;background:var(--cream);transition:border .2s;font-family:inherit}
+.otp-box:focus{border-color:var(--s);background:#fff}
+.btn-login{width:100%;padding:14px;background:var(--s);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+.btn-login:hover{background:var(--sd)}
+.login-divider{text-align:center;color:var(--i4);font-size:12px;margin:16px 0;position:relative}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--bd)}
+.login-divider::before{left:0}.login-divider::after{right:0}
+.social-btn{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--bd);background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--i2)}
+.social-btn:hover{border-color:var(--s);color:var(--s);background:var(--sl)}
+.lang-bar{display:flex;gap:6px;justify-content:center;padding:14px;border-top:1px solid var(--bd);background:var(--cream)}
+.lang-pill{padding:5px 14px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;font-size:12px;font-weight:600;cursor:pointer;color:var(--i3);transition:all .2s}
+.lang-pill.on{background:var(--s);color:#fff;border-color:var(--s)}
+.craft-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.craft-chip{padding:6px 12px;border-radius:20px;border:1.5px solid var(--bd);background:var(--cream);font-size:12px;font-weight:500;cursor:pointer;color:var(--i2);transition:all .2s}
+.craft-chip.on{background:var(--sl);border-color:var(--s);color:var(--sd)}
+/* ── LANGUAGE SWITCHER in NAV ── */
+.lang-switcher{display:flex;gap:2px;margin-left:6px;background:var(--cream);border-radius:8px;padding:3px}
+.lang-btn{padding:4px 10px;border-radius:6px;border:none;background:transparent;font-size:11px;font-weight:700;cursor:pointer;color:var(--i3);transition:all .2s}
+.lang-btn.on{background:var(--s);color:#fff}
+/* ── SCREENS ── */
+.scr{display:none;min-height:calc(100vh - 60px)}
+.scr.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font-size:13px;font-weight:500;z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── CART DRAWER ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:none;opacity:0;transition:opacity .25s}
+.cart-overlay.on{display:block;opacity:1}
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:95vw;background:var(--ww);z-index:301;transform:translateX(110%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.15)}
+.cart-drawer.on{transform:translateX(0)}
+.cd-head{padding:20px 20px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.cd-title{font-size:17px;font-weight:700}
+.cd-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--i3);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.cd-close:hover{background:var(--sl);color:var(--s)}
+.cd-body{flex:1;overflow-y:auto;padding:16px}
+.cd-empty{text-align:center;padding:60px 20px;color:var(--i4)}
+.cd-empty-icon{font-size:48px;margin-bottom:12px}
+.cd-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.cd-item:last-child{border:none}
+.cd-img{width:64px;height:64px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--sl);display:flex;align-items:center;justify-content:center}
+.cd-info{flex:1}
+.cd-name{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:4px}
+.cd-weaver{font-size:11px;color:var(--i3)}
+.cd-price{font-size:14px;font-weight:700;color:var(--s);margin-top:4px}
+.cd-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--bd);background:var(--ww);cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.qty-btn:hover{background:var(--s);color:#fff;border-color:var(--s)}
+.qty-val{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+.cd-remove{background:none;border:none;color:var(--i4);cursor:pointer;font-size:18px;padding:4px;border-radius:6px;transition:all .15s;align-self:flex-start}
+.cd-remove:hover{color:#D44;background:#fee}
+.cd-foot{padding:16px 20px;border-top:1px solid var(--bd);background:var(--ww)}
+.cd-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:12px}
+.cd-total-val{color:var(--s)}
+.btn-checkout{width:100%;padding:14px;background:var(--s);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-checkout:hover{background:var(--sd)}
+
+/* ── PRODUCT DETAIL MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,18,8,.7);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.on{display:flex;animation:fi .2s ease}
+.modal{background:var(--ww);border-radius:20px;width:100%;max-width:840px;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.1);border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:10}
+.modal-close:hover{background:rgba(0,0,0,.2)}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.modal-img{border-radius:20px 0 0 20px;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center;background:var(--sl)}
+.modal-info{padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.modal-name{font-size:20px;font-weight:700;line-height:1.4}
+.modal-weaver{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--cream);border-radius:10px;font-size:13px}
+.modal-price{font-size:28px;font-weight:800;color:var(--s)}
+.modal-price-old{font-size:16px;color:var(--i4);text-decoration:line-through;margin-left:8px;font-weight:400}
+.modal-desc{font-size:13px;color:var(--i2);line-height:1.8}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap}
+.modal-tag{padding:5px 12px;border-radius:20px;background:var(--sl);color:var(--sd);font-size:11px;font-weight:600}
+.modal-actions{display:flex;gap:10px;margin-top:8px}
+.btn-modal-cart{flex:1;padding:13px;border-radius:10px;font-size:14px;font-weight:700;border:2px solid var(--s);color:var(--s);background:transparent;cursor:pointer;transition:all .2s}
+.btn-modal-cart:hover{background:var(--sl)}
+.btn-modal-buy{flex:1;padding:13px;border-radius:10px;font-size:14px;font-weight:700;background:var(--s);color:#fff;border:none;cursor:pointer;transition:all .2s}
+.btn-modal-buy:hover{background:var(--sd)}
+@media(max-width:640px){.modal-body{grid-template-columns:1fr}.modal-img{border-radius:20px 20px 0 0;min-height:240px}.modal-info{padding:20px}}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#3D1A08 0%,#7A3010 40%,#C8581A 100%);color:#fff;padding:64px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23fff' fill-opacity='.04' d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E")}
+.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.htag{display:inline-flex;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 14px;font-size:12px;margin-bottom:18px}
+.htitle{font-size:44px;font-weight:800;line-height:1.15;margin-bottom:14px}
+.htitle span{color:var(--gm)}
+.hdesc{font-size:15px;line-height:1.7;opacity:.9;margin-bottom:26px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hbp{background:#fff;color:var(--sd);padding:13px 28px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:all .2s}
+.hbp:hover{transform:translateY(-2px)}
+.hbo{background:transparent;color:#fff;padding:13px 28px;border-radius:10px;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.6);cursor:pointer;transition:all .2s}
+.hbo:hover{background:rgba(255,255,255,.15)}
+.hstats{display:flex;gap:28px;margin-top:32px}
+.hsv{font-size:26px;font-weight:800;color:var(--gm)}
+.hsl{font-size:12px;opacity:.7;margin-top:2px}
+.hvc{display:flex;flex-direction:column;gap:14px}
+.hcard{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:var(--rl);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s}
+.hcard:hover{background:rgba(255,255,255,.2)}
+.hci{width:56px;height:56px;border-radius:10px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hct{font-size:13px;font-weight:600}
+.hcs{font-size:11px;opacity:.7;margin-top:2px}
+.hcp{font-size:15px;font-weight:700;color:var(--gm);margin-left:auto;white-space:nowrap}
+
+/* ── SECTIONS ── */
+.sec{padding:52px 40px}
+.sec-in{max-width:1100px;margin:0 auto}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:16px}
+.st{font-size:28px;font-weight:700}.st span{color:var(--s)}
+.ss{font-size:14px;color:var(--i3);margin-top:6px;line-height:1.6}
+.sa{font-size:13px;font-weight:600;color:var(--s);cursor:pointer;border:none;background:none;padding:8px 16px;border-radius:8px;transition:background .2s}
+.sa:hover{background:var(--sl)}
+
+/* ── PRODUCT GRID ── */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.pc{background:var(--ww);border-radius:var(--rl);border:1px solid var(--bd);overflow:hidden;transition:all .25s;position:relative}
+.pc:hover{transform:translateY(-4px);box-shadow:0 8px 40px rgba(200,88,26,.15);border-color:var(--sm)}
+.pi{height:200px;position:relative;overflow:hidden;cursor:pointer}
+.pb1{position:absolute;top:10px;left:10px;background:var(--s);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;z-index:2}
+.pb2{position:absolute;top:10px;right:10px;background:var(--g);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;z-index:2}
+.pbd{padding:14px}
+.pn{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.4;cursor:pointer}
+.pn:hover{color:var(--s)}
+.pw{font-size:12px;color:var(--i3);margin-bottom:6px}
+.stars{color:var(--g);font-size:12px}
+.prow{display:flex;align-items:center;margin-top:8px}
+.pp{font-size:17px;font-weight:700;color:var(--s)}
+.ppo{font-size:12px;color:var(--i4);text-decoration:line-through;margin-left:6px}
+.pact{display:flex;gap:6px;margin-top:10px}
+.bc{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:600;border:1.5px solid var(--s);color:var(--s);background:transparent;cursor:pointer;transition:all .2s}
+.bc:hover{background:var(--sl)}
+.bb{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:600;background:var(--s);color:#fff;border:none;cursor:pointer;transition:all .2s}
+.bb:hover{background:var(--sd)}
+
+/* ── STORIES ── */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.sc2{background:var(--ww);border-radius:var(--rl);border:1px solid var(--bd);overflow:hidden;transition:all .25s;cursor:pointer}
+.sc2:hover{transform:translateY(-4px);box-shadow:0 8px 40px rgba(200,88,26,.15)}
+.sh2{height:170px;position:relative;overflow:hidden}
+.sho{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,rgba(26,18,8,.9))}
+.shc{position:absolute;bottom:0;left:0;right:0;padding:14px}
+.sav{width:48px;height:48px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px}
+.sname{font-size:15px;font-weight:700;color:#fff}
+.sloc{font-size:11px;color:rgba(255,255,255,.8)}
+.sbody{padding:16px}
+.scb{display:inline-flex;gap:5px;background:var(--sl);color:var(--sd);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.sq{font-size:13px;color:var(--i2);line-height:1.7;font-style:italic;border-left:3px solid var(--sm);padding-left:12px;margin-bottom:10px}
+.sdesc{font-size:12px;color:var(--i3);line-height:1.7;margin-bottom:12px}
+.sstats{display:flex;gap:16px}
+.ssv{font-size:15px;font-weight:700;color:var(--s)}
+.ssl{font-size:10px;color:var(--i4)}
+.sfoot{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--bd);background:var(--cream)}
+.svs{font-size:12px;font-weight:600;color:var(--s);border:none;background:none;cursor:pointer;padding:4px 10px;border-radius:6px}
+.svs:hover{background:var(--sl)}
+
+/* ── GI + PROCESS ── */
+.gi-band{background:linear-gradient(135deg,var(--gl),#FFF9ED);border:1px solid var(--bd);border-radius:var(--rl);padding:28px 32px;display:flex;align-items:flex-start;gap:24px;margin-bottom:32px}
+.gi-icon{font-size:48px;flex-shrink:0;margin-top:4px}
+.gi-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.gi-desc{font-size:13px;color:var(--i2);line-height:1.8}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pstep{text-align:center;padding:24px 16px;background:var(--ww);border:1px solid var(--bd);border-radius:var(--r)}
+.psi{width:60px;height:60px;border-radius:16px;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px}
+.pst{font-size:14px;font-weight:700;margin-bottom:6px}
+.psd{font-size:12px;color:var(--i3);line-height:1.6}
+
+/* ── SEARCH ── */
+.srch-hero{background:linear-gradient(135deg,var(--t) 0%,var(--tm) 100%);padding:40px;color:#fff}
+.srch-in{max-width:780px;margin:0 auto;text-align:center}
+.srch-title{font-size:30px;font-weight:800;margin-bottom:8px}
+.srch-sub{font-size:14px;opacity:.85;margin-bottom:24px}
+.sbox{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.sinput{flex:1;border:none;outline:none;padding:16px 20px;font-size:15px;color:var(--ink)}
+.sbtn2{background:var(--s);color:#fff;border:none;padding:16px 24px;font-size:14px;font-weight:700;cursor:pointer}
+.sbtn2:hover{background:var(--sd)}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s}
+.chip:hover,.chip.on{background:#fff;color:var(--t)}
+.sbody{padding:28px 40px;max-width:1100px;margin:0 auto}
+.frow{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.fsel{padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--ww);font-size:13px;color:var(--ink);cursor:pointer}
+.ftag{padding:7px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--ww);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--i2)}
+.ftag:hover,.ftag.on{background:var(--t);color:#fff;border-color:var(--t)}
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rc{font-size:14px;color:var(--i3)}.rc b{color:var(--ink)}
+
+/* ── DASHBOARDS ── */
+.dl{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 60px)}
+.dsb{background:var(--ww);border-right:1px solid var(--bd);padding:24px 0;display:flex;flex-direction:column}
+.dsh{padding:0 20px 20px;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.dua{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--s),var(--g));display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;margin-bottom:10px}
+.dun{font-size:14px;font-weight:700}
+.dur{font-size:11px;color:var(--i3);margin-top:2px}
+.dni{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:500;color:var(--i3);transition:all .2s;border-left:3px solid transparent;margin-right:12px;border-radius:0 8px 8px 0}
+.dni:hover{background:var(--sl);color:var(--s)}
+.dni.on{background:var(--sl);color:var(--s);border-left-color:var(--s)}
+.dnic{font-size:16px;width:20px;text-align:center}
+.dm{background:var(--cream);padding:28px;overflow-y:auto}
+.panel{display:none}
+.panel.on{display:block;animation:fi .2s ease}
+.sg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:22px}
+.sc3{background:var(--ww);border-radius:var(--r);border:1px solid var(--bd);padding:16px}
+.scv{font-size:22px;font-weight:700;color:var(--s)}
+.scl{font-size:12px;color:var(--i3);margin-top:4px}
+.scc{font-size:11px;color:var(--t);font-weight:600;margin-top:6px}
+.scc.neg{color:#D44}
+.pt{font-size:19px;font-weight:700;margin-bottom:16px}
+.cb{background:var(--ww);border-radius:var(--r);border:1px solid var(--bd);padding:20px;margin-bottom:16px}
+.cbt{font-size:14px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.or{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.or:last-child{border:none}
+.oe{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.oi{flex:1}
+.on2{font-size:13px;font-weight:600}
+.om{font-size:11px;color:var(--i3);margin-top:2px}
+.op{font-size:14px;font-weight:700;color:var(--s)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.bg{background:var(--tl);color:var(--t)}
+.bo{background:var(--sl);color:var(--sd)}
+.bgo{background:var(--gl);color:var(--g)}
+.bgr{background:#f0ede8;color:var(--i3)}
+.pli{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.pli:last-child{border:none}
+.plimg{width:48px;height:48px;border-radius:8px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--sl)}
+.pln{font-size:13px;font-weight:600}
+.plm{font-size:11px;color:var(--i3);margin-top:2px}
+.chat-box{display:flex;flex-direction:column;gap:8px}
+.cm{max-width:72%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.6}
+.ci2{background:var(--cream);border:1px solid var(--bd);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.co{background:var(--s);color:#fff;border-radius:14px 4px 14px 14px;align-self:flex-end}
+.ct{font-size:10px;margin-top:4px;opacity:.6}
+.cinp{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.ci3{flex:1;border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:13px;outline:none;background:var(--ww)}
+.csnd{background:var(--s);color:#fff;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.tr-steps{display:flex;flex-direction:column}
+.ts{display:flex;gap:14px;padding:10px 0;position:relative}
+.td{width:16px;height:16px;border-radius:50%;flex-shrink:0;margin-top:2px;z-index:1;border:2px solid var(--bd)}
+.td.d{background:var(--t);border-color:var(--t)}
+.td.n{background:var(--s);border-color:var(--s);box-shadow:0 0 0 4px var(--sl);animation:pulsedot 1.8s infinite}
+@keyframes pulsedot{0%,100%{box-shadow:0 0 0 4px var(--sl)}50%{box-shadow:0 0 0 8px rgba(200,88,26,.15)}}
+.tl{position:absolute;left:7px;top:26px;width:2px;height:calc(100% - 16px);background:var(--bd)}
+.tl.done{background:var(--t)}
+.ts:last-child .tl{display:none}
+.tti{font-size:13px;font-weight:600}
+.ttm{font-size:11px;color:var(--i3);margin-top:2px}
+.otab{padding:10px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--ww);cursor:pointer;text-align:left;transition:all .2s;white-space:nowrap;min-width:120px;color:var(--i2)}
+.otab:hover{border-color:var(--sm);background:var(--sl)}
+.otab.on{border-color:var(--s);background:var(--sl);color:var(--sd)}
+.trk-info-pill{background:var(--ww);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;text-align:center}
+.trk-info-val{font-size:13px;font-weight:700;color:var(--ink)}
+.trk-info-lbl{font-size:10px;color:var(--i4);margin-top:3px}
+@keyframes truckMove{0%{opacity:.7}50%{opacity:1}100%{opacity:.7}}
+/* Notification toggles */
+.ntog{width:44px;height:24px;background:var(--bd2);border-radius:12px;position:relative;cursor:pointer;transition:background .25s;flex-shrink:0}
+.ntog.on{background:var(--s)}
+.ntog-knob{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.ntog.on .ntog-knob{left:23px}
+/* Notification feed items */
+.nitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .15s}
+.nitem:last-child{border:none}
+.nitem:hover{background:var(--cream);margin:0 -20px;padding:12px 20px}
+.nitem.unread .nicon{position:relative}
+.nitem.unread .nicon::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--s);border-radius:50%;border:2px solid var(--ww)}
+.nicon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ntitle{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+.nmeta{font-size:11px;color:var(--i3);margin-top:3px}
+.ntime{font-size:10px;color:var(--i4);margin-top:4px}
+/* Weaver chat conversation list */
+.wconv-item{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--bd)}
+.wconv-item:last-child{border:none}
+.wconv-item:hover{background:var(--cream)}
+.wconv-item.on{background:var(--sl);border-left:3px solid var(--s)}
+.wconv-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;color:var(--sd)}
+/* Weaver chat messages */
+.wmsg{max-width:75%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.6;word-break:break-word}
+.wmsg-buyer{background:var(--ww);border:1px solid var(--bd);border-radius:4px 14px 14px 14px;align-self:flex-start;color:var(--ink)}
+.wmsg-weaver{background:var(--s);color:#fff;border-radius:14px 4px 14px 14px;align-self:flex-end}
+.wmsg-status{background:var(--tl);border:1px solid var(--tm);color:var(--t);border-radius:10px;align-self:center;font-size:12px;font-weight:600;text-align:center;max-width:90%;padding:8px 14px}
+.wmsg-time{font-size:10px;opacity:.55;margin-top:4px}
+/* Emoji picker */
+#wemoji-picker{display:none;gap:6px;flex-wrap:wrap}
+.uz{border:2px dashed var(--bd2);border-radius:var(--r);padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--ww)}
+.uz:hover{border-color:var(--s);background:var(--sl)}
+.ipr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ipv{width:72px;height:72px;border-radius:8px;background:var(--sl);display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);overflow:hidden}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:600;color:var(--i2)}
+.field input,.field select,.field textarea{border:1px solid var(--bd);border-radius:8px;padding:10px 13px;font-size:13px;color:var(--ink);background:var(--ww);outline:none;transition:border .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--s)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bpri{background:var(--s);color:#fff;border:none;padding:12px 24px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.bpri:hover{background:var(--sd)}
+.bout{background:transparent;border:1.5px solid var(--bd2);color:var(--i2);padding:11px 24px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.bout:hover{border-color:var(--s);color:var(--s)}
+.mc{height:64px;background:linear-gradient(135deg,var(--sl),var(--gl));border-radius:8px;overflow:hidden;margin-top:10px}
+.mc svg{width:100%;height:100%}
+.f1{flex:1}
+.row{display:flex;align-items:center;gap:8px}
+
+/* ── CHECKOUT MODAL ── */
+.checkout-modal{background:var(--ww);border-radius:20px;width:100%;max-width:500px;padding:32px;position:relative}
+.cm-title{font-size:20px;font-weight:700;margin-bottom:20px}
+.cm-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--cream);border:none;cursor:pointer;font-size:16px}
+.pay-opts{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.pay-opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;border:1.5px solid var(--bd);cursor:pointer;transition:all .2s}
+.pay-opt:hover,.pay-opt.on{border-color:var(--s);background:var(--sl)}
+.pay-icon{font-size:20px;width:32px;text-align:center}
+.pay-label{font-size:14px;font-weight:600}
+.pay-sub{font-size:11px;color:var(--i3)}
+
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr}.hvc{display:none}
+  .dl{grid-template-columns:1fr}
+  .dsb{flex-direction:row;overflow-x:auto;padding:12px;border-right:none;border-bottom:1px solid var(--bd)}
+  .dsh{display:none}
+  .dni{border-left:none;border-bottom:3px solid transparent;border-radius:8px;white-space:nowrap;padding:8px 14px;margin-right:0}
+  .dni.on{border-bottom-color:var(--s)}
+  .sec{padding:36px 20px}
+  .hero{padding:40px 20px}
+  .sbody{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cd-head">
+    <div class="cd-title">🛒 Your Cart <span id="cd-count" style="font-size:13px;color:var(--i3);font-weight:400"></span></div>
+    <button class="cd-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cd-body" id="cd-body"></div>
+  <div class="cd-foot" id="cd-foot" style="display:none">
+    <div class="cd-total"><span>Total</span><span class="cd-total-val" id="cd-total">₹0</span></div>
+    <button class="btn-checkout" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-overlay" onclick="closeCheckout(event)">
+  <div class="checkout-modal">
+    <button class="cm-close" onclick="document.getElementById('checkout-overlay').classList.remove('on')">✕</button>
+    <div class="cm-title">Complete Your Order</div>
+    <div id="checkout-summary" style="background:var(--cream);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--i2)"></div>
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--i2)">Choose Payment</div>
+    <div class="pay-opts">
+      <div class="pay-opt on" onclick="selPay(this)"><div class="pay-icon">📱</div><div><div class="pay-label">UPI / PhonePe / GPay</div><div class="pay-sub">Instant payment</div></div></div>
+      <div class="pay-opt" onclick="selPay(this)"><div class="pay-icon">💳</div><div><div class="pay-label">Debit / Credit Card</div><div class="pay-sub">All major cards accepted</div></div></div>
+      <div class="pay-opt" onclick="selPay(this)"><div class="pay-icon">🏦</div><div><div class="pay-label">Net Banking</div><div class="pay-sub">All Indian banks</div></div></div>
+      <div class="pay-opt" onclick="selPay(this)"><div class="pay-icon">📦</div><div><div class="pay-label">Cash on Delivery</div><div class="pay-sub">Pay when your saree arrives</div></div></div>
+    </div>
+    <button class="btn-checkout" onclick="placeOrder()">🎉 Place Order</button>
+  </div>
+</div>
+
+<!-- NAV (hidden on login) -->
+<nav class="nav" id="main-nav" style="display:none">
+  <div class="nl" onclick="show('home')">
+    <div class="nli">🪡</div>
+    <div><div class="nlt">WeaveConnect</div><div class="nls" data-i18n="nav_sub">Handloom Marketplace</div></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nt on" onclick="show('home')" data-i18n="nav_home">Home</button>
+    <button class="nt" onclick="show('search')" data-i18n="nav_shop">🔍 Shop</button>
+    <button class="nt" onclick="show('stories')" data-i18n="nav_stories">Weaver Stories</button>
+    <button class="nt" onclick="show('buyer')" data-i18n="nav_buyer">Buyer Dashboard</button>
+    <button class="nt" onclick="show('weaver')" data-i18n="nav_weaver">Weaver Dashboard</button>
+  </div>
+  <!-- Language Switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn on" onclick="setLang('en',this)">EN</button>
+    <button class="lang-btn" onclick="setLang('te',this)">తె</button>
+    <button class="lang-btn" onclick="setLang('hi',this)">हि</button>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="nav-cart-count">0</span></button>
+  <button class="nb" onclick="show('weaver')" data-i18n="nav_sell">Sell on WeaveConnect</button>
+</nav>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="scr-login" style="display:block">
+  <div class="login-wrap">
+    <!-- Decorative loom SVG left -->
+    <svg style="position:absolute;left:5%;top:50%;transform:translateY(-50%);opacity:.12" width="180" height="300" viewBox="0 0 180 300">
+      <rect x="20" y="10" width="8" height="280" rx="4" fill="#fff"/>
+      <rect x="152" y="10" width="8" height="280" rx="4" fill="#fff"/>
+      <rect x="10" y="20" width="160" height="6" rx="3" fill="#fff"/>
+      <rect x="10" y="274" width="160" height="6" rx="3" fill="#fff"/>
+      <line x1="28" y1="26" x2="28" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="48" y1="26" x2="48" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="68" y1="26" x2="68" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="88" y1="26" x2="88" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="108" y1="26" x2="108" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="128" y1="26" x2="128" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="148" y1="26" x2="148" y2="274" stroke="#fff" stroke-width="1.5"/>
+      <line x1="10" y1="60" x2="170" y2="60" stroke="#FFD700" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="80" x2="170" y2="80" stroke="#C8581A" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="100" x2="170" y2="100" stroke="#FFD700" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="120" x2="170" y2="120" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+      <line x1="10" y1="140" x2="170" y2="140" stroke="#C8581A" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="160" x2="170" y2="160" stroke="#FFD700" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="180" x2="170" y2="180" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+      <line x1="10" y1="200" x2="170" y2="200" stroke="#C8581A" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="220" x2="170" y2="220" stroke="#FFD700" stroke-width="2.5" opacity=".7"/>
+      <line x1="10" y1="240" x2="170" y2="240" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+    </svg>
+    <!-- Decorative right -->
+    <svg style="position:absolute;right:5%;top:30%;opacity:.1" width="120" height="120" viewBox="0 0 120 120">
+      <polygon points="60,5 115,35 115,85 60,115 5,85 5,35" fill="none" stroke="#fff" stroke-width="3"/>
+      <polygon points="60,20 100,42 100,78 60,100 20,78 20,42" fill="none" stroke="#FFD700" stroke-width="2"/>
+      <circle cx="60" cy="60" r="18" fill="none" stroke="#fff" stroke-width="2"/>
+    </svg>
+
+    <div class="login-card">
+      <!-- Header -->
+      <div class="login-header">
+        <div class="login-logo">🪡</div>
+        <div class="login-title" data-i18n="login_title">WeaveConnect</div>
+        <div class="login-sub" data-i18n="login_sub">India's Handloom Marketplace · चेनेत बज़ार</div>
+      </div>
+
+      <!-- Language bar at top -->
+      <div class="lang-bar">
+        <button class="lang-pill on" onclick="setLoginLang('en',this)">English</button>
+        <button class="lang-pill" onclick="setLoginLang('te',this)">తెలుగు</button>
+        <button class="lang-pill" onclick="setLoginLang('hi',this)">हिन्दी</button>
+      </div>
+
+      <!-- Body -->
+      <div class="login-body">
+        <!-- Role tabs -->
+        <div class="login-tabs" id="login-role-tabs">
+          <button class="login-tab on" onclick="switchLoginRole('buyer',this)" data-i18n="role_buyer">🛍️ I'm a Buyer</button>
+          <button class="login-tab" onclick="switchLoginRole('weaver',this)" data-i18n="role_weaver">🧵 I'm a Weaver</button>
+        </div>
+
+        <!-- BUYER LOGIN -->
+        <div id="login-buyer-form">
+          <div id="login-step1-buyer">
+            <div class="login-field">
+              <label data-i18n="lbl_mobile">Mobile Number</label>
+              <input type="tel" id="buyer-mobile" placeholder="+91 98765 43210" maxlength="13"/>
+            </div>
+            <div style="font-size:12px;color:var(--i3);margin-bottom:14px" data-i18n="lbl_otp_hint">We'll send a 4-digit OTP to verify your number</div>
+            <button class="btn-login" onclick="sendOTP('buyer')" data-i18n="btn_send_otp">Send OTP 📱</button>
+            <div class="login-divider" data-i18n="lbl_or">or</div>
+            <button class="social-btn" onclick="googleLogin()">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span data-i18n="btn_google">Continue with Google</span>
+            </button>
+          </div>
+          <div id="login-step2-buyer" style="display:none">
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="font-size:14px;font-weight:600;color:var(--ink)" data-i18n="lbl_enter_otp">Enter OTP</div>
+              <div style="font-size:12px;color:var(--i3);margin-top:4px" id="buyer-otp-sent-to">Sent to +91 98765 43210</div>
+            </div>
+            <div class="otp-row">
+              <input class="otp-box" id="otp1" maxlength="1" oninput="otpNext(this,'otp2')" onkeydown="otpBack(event,this,'')"/>
+              <input class="otp-box" id="otp2" maxlength="1" oninput="otpNext(this,'otp3')" onkeydown="otpBack(event,this,'otp1')"/>
+              <input class="otp-box" id="otp3" maxlength="1" oninput="otpNext(this,'otp4')" onkeydown="otpBack(event,this,'otp2')"/>
+              <input class="otp-box" id="otp4" maxlength="1" oninput="otpNext(this,'')" onkeydown="otpBack(event,this,'otp3')"/>
+            </div>
+            <button class="btn-login" onclick="verifyOTP('buyer')" data-i18n="btn_verify">Verify & Login ✓</button>
+            <div style="text-align:center;margin-top:12px">
+              <button onclick="resendOTP()" style="background:none;border:none;color:var(--s);font-size:12px;cursor:pointer;font-weight:600" data-i18n="btn_resend">Resend OTP</button>
+              <span style="color:var(--i4);font-size:12px;margin-left:8px" id="otp-timer">30s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEAVER LOGIN -->
+        <div id="login-weaver-form" style="display:none">
+          <div id="login-step1-weaver">
+            <div class="login-field">
+              <label data-i18n="lbl_mobile">Mobile Number</label>
+              <input type="tel" id="weaver-mobile" placeholder="+91 94401 28374"/>
+            </div>
+            <div class="login-field" id="weaver-extra" style="display:none">
+              <label data-i18n="lbl_village">Village / Town</label>
+              <input type="text" placeholder="e.g. Bhoodan Pochampally"/>
+              <div style="margin-top:10px">
+                <label style="display:block;font-size:12px;font-weight:600;color:var(--i2);margin-bottom:6px" data-i18n="lbl_craft">Select Your Craft</label>
+                <div class="craft-row">
+                  <span class="craft-chip on" onclick="this.classList.toggle('on')">Pochampally Ikat</span>
+                  <span class="craft-chip" onclick="this.classList.toggle('on')">Gadwal Silk</span>
+                  <span class="craft-chip" onclick="this.classList.toggle('on')">Narayanpet Cotton</span>
+                  <span class="craft-chip" onclick="this.classList.toggle('on')">Telia Rumal</span>
+                  <span class="craft-chip" onclick="this.classList.toggle('on')">Other</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn-login" onclick="sendOTP('weaver')" data-i18n="btn_send_otp">Send OTP 📱</button>
+            <div style="font-size:11px;color:var(--i3);text-align:center;margin-top:12px" data-i18n="lbl_weaver_kyc">KYC verification required · Aadhaar + Bank details needed</div>
+          </div>
+          <div id="login-step2-weaver" style="display:none">
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="font-size:14px;font-weight:600" data-i18n="lbl_enter_otp">Enter OTP</div>
+              <div style="font-size:12px;color:var(--i3);margin-top:4px" id="weaver-otp-sent-to">Sent to your number</div>
+            </div>
+            <div class="otp-row">
+              <input class="otp-box" id="wotp1" maxlength="1" oninput="otpNext(this,'wotp2')" onkeydown="otpBack(event,this,'')"/>
+              <input class="otp-box" id="wotp2" maxlength="1" oninput="otpNext(this,'wotp3')" onkeydown="otpBack(event,this,'wotp1')"/>
+              <input class="otp-box" id="wotp3" maxlength="1" oninput="otpNext(this,'wotp4')" onkeydown="otpBack(event,this,'wotp2')"/>
+              <input class="otp-box" id="wotp4" maxlength="1" oninput="otpNext(this,'')" onkeydown="otpBack(event,this,'wotp3')"/>
+            </div>
+            <button class="btn-login" onclick="verifyOTP('weaver')" data-i18n="btn_verify">Verify & Login ✓</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:16px;font-size:11px;color:var(--i4)" data-i18n="lbl_terms">By continuing, you agree to WeaveConnect's Terms & Privacy Policy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="scr-home" class="scr">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="htag">🏅 GI-Tagged Handlooms · Directly from Weavers</div>
+        <h1 class="htitle">India's Finest<br><span>Handloom Sarees</span><br>Without Middlemen</h1>
+        <p class="hdesc">WeaveConnect connects you directly to 10,000+ weaving families across Telangana. Authentic Pochampally Ikat, Gadwal Silk, Narayanpet Cotton — every purchase keeps a tradition alive.</p>
+        <div class="hbtns">
+          <button class="hbp" onclick="show('search')">Shop Now →</button>
+          <button class="hbo" onclick="show('stories')">Meet the Weavers</button>
+        </div>
+        <div class="hstats">
+          <div><div class="hsv">10,000+</div><div class="hsl">Weaver Families</div></div>
+          <div><div class="hsv">80+</div><div class="hsl">Villages</div></div>
+          <div><div class="hsv">GI Tag</div><div class="hsl">Since 2004</div></div>
+        </div>
+      </div>
+      <div class="hvc" id="hero-cards"></div>
+    </div>
+  </div>
+  <div class="sec" style="background:var(--ww)">
+    <div class="sec-in">
+      <div class="sh"><div><div class="st">Featured <span>Sarees</span></div><div class="ss">Handpicked from GI-verified artisans · No middlemen · Fair prices</div></div><button class="sa" onclick="show('search')">View All →</button></div>
+      <div class="pg" id="hp"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-in">
+      <div class="gi-band">
+        <div class="gi-icon">🏅</div>
+        <div><div class="gi-title">What makes a GI-tagged saree special?</div><div class="gi-desc"><b>Pochampally Ikat</b> earned GI status in 2004 — protecting 10,000 weaving families across 80+ villages. <b>Gadwal Silk</b> (GI 2010) clothes the idol of Lord Venkateswara at Tirupati's Brahmotsavam. <b>Narayanpet</b> (GI 2015) keeps Telangana cool with lightweight cotton. A real Pochampally has feathered, blurry edges — the signature of tie-and-dye, not printing. Flip it: the pattern is identical on both sides. That's authenticity woven in.</div></div>
+      </div>
+      <div class="process-grid">
+        <div class="pstep"><div class="psi">✏️</div><div class="pst">Design on Graph</div><div class="psd">Master weaver maps geometric patterns on paper — the blueprint for every thread's dye path.</div></div>
+        <div class="pstep"><div class="psi">🎨</div><div class="pst">Resist Dyeing</div><div class="psd">Yarns are tied, then dyed. The design lives inside the thread — not printed on finished cloth.</div></div>
+        <div class="pstep"><div class="psi">⚙️</div><div class="pst">Pit Loom Weaving</div><div class="psd">Warp & weft aligned by hand and eye. One misalignment ruins the entire intricate pattern.</div></div>
+        <div class="pstep"><div class="psi">🥻</div><div class="pst">Your Saree</div><div class="psd">10–30 days of labor. One masterpiece. A week of tradition woven into every centimetre.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="background:var(--ww)">
+    <div class="sec-in">
+      <div class="sh"><div><div class="st">Weaver <span>Stories</span></div><div class="ss">Real artisans. Generations of skill. From Telangana's villages to your wardrobe.</div></div><button class="sa" onclick="show('stories')">All Stories →</button></div>
+      <div class="sg" id="hs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SEARCH ══════════ -->
+<div id="scr-search" class="scr">
+  <div class="srch-hero">
+    <div class="srch-in">
+      <div class="srch-title">Find Your Perfect Handloom</div>
+      <div class="srch-sub">Search 1,200+ products from 842 verified weavers across Telangana</div>
+      <div class="sbox">
+        <input class="sinput" id="sinp" placeholder="Try: Pochampally Ikat, Gadwal zari, Narayanpet cotton..." oninput="fp()"/>
+        <button class="sbtn2">🔍 Search</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="qs('Pochampally',this)">Pochampally Ikat</span>
+        <span class="chip" onclick="qs('Gadwal',this)">Gadwal Silk</span>
+        <span class="chip" onclick="qs('Narayanpet',this)">Narayanpet Cotton</span>
+        <span class="chip" onclick="qs('Silk',this)">Pure Silk</span>
+        <span class="chip" onclick="qs('natural',this)">Natural Dye</span>
+        <span class="chip" onclick="qs('wedding',this)">Wedding</span>
+      </div>
+    </div>
+  </div>
+  <div class="sbody">
+    <div class="frow">
+      <select class="fsel" onchange="fp()" id="fcat"><option value="">All Categories</option><option>Sarees</option><option>Fabrics</option><option>Shawls</option><option>Dupatta</option></select>
+      <select class="fsel" onchange="fp()" id="floc"><option value="">All Locations</option><option>Pochampally</option><option>Gadwal</option><option>Narayanpet</option><option>Puttapaka</option></select>
+      <select class="fsel" onchange="fp()" id="fpri"><option value="">Any Price</option><option value="0-2000">Under ₹2,000</option><option value="2000-5000">₹2,000–₹5,000</option><option value="5000-10000">₹5,000–₹10,000</option><option value="10000+">Above ₹10,000</option></select>
+      <span class="ftag" onclick="tf(this,'silk')">Silk</span>
+      <span class="ftag" onclick="tf(this,'cotton')">Cotton</span>
+      <span class="ftag" onclick="tf(this,'gi')">GI Tagged</span>
+      <span class="ftag" onclick="tf(this,'natural')">Natural Dye</span>
+      <span class="ftag" onclick="tf(this,'wedding')">Wedding</span>
+    </div>
+    <div class="rh">
+      <div class="rc" id="rc"><b>8</b> products found</div>
+      <select class="fsel" onchange="fp()" id="fsrt"><option>Relevance</option><option>Price: Low→High</option><option>Price: High→Low</option><option>Top Rated</option></select>
+    </div>
+    <div class="pg" id="sr"></div>
+  </div>
+</div>
+
+<!-- ══════════ STORIES ══════════ -->
+<div id="scr-stories" class="scr">
+  <div style="background:linear-gradient(135deg,var(--ink) 0%,var(--i2) 100%);padding:48px 40px;color:#fff;text-align:center">
+    <div style="font-size:11px;letter-spacing:.15em;opacity:.6;margin-bottom:10px;text-transform:uppercase">Real Artisans · Real Heritage · Real Impact</div>
+    <div style="font-size:36px;font-weight:800;margin-bottom:12px">Voices from the Loom</div>
+    <div style="font-size:15px;opacity:.8;max-width:560px;margin:0 auto;line-height:1.7">Behind every saree is a family, a village, and centuries of knowledge passed down through touch and practice. These are their stories.</div>
+  </div>
+  <div class="sec"><div class="sec-in"><div class="sg" id="as"></div></div></div>
+</div>
+
+<!-- ══════════ BUYER DASHBOARD ══════════ -->
+<div id="scr-buyer" class="scr">
+  <div class="dl">
+    <div class="dsb">
+      <div class="dsh"><div class="dua">P</div><div class="dun">Priya Sharma</div><div class="dur">Buyer · Mumbai</div></div>
+      <div class="dni on" onclick="buyerNav('orders',this)"><span class="dnic">📦</span>My Orders</div>
+      <div class="dni" onclick="buyerNav('wishlist',this)"><span class="dnic">❤️</span>Wishlist</div>
+      <div class="dni" onclick="buyerNav('track',this)"><span class="dnic">🚚</span>Track Order</div>
+      <div class="dni" onclick="buyerNav('chat',this)"><span class="dnic">💬</span>Chat with Weaver</div>
+      <div class="dni" onclick="buyerNav('notif',this)"><span class="dnic">🔔</span>Notifications <span id="notif-dot" style="background:var(--s);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px">3</span></div>
+      <div class="dni" onclick="buyerNav('profile',this)"><span class="dnic">👤</span>My Profile</div>
+    </div>
+    <div class="dm">
+      <div class="panel on" id="buyer-orders">
+        <div class="pt">My Orders</div>
+        <div class="sg2">
+          <div class="sc3"><div class="scv">7</div><div class="scl">Total Orders</div></div>
+          <div class="sc3"><div class="scv">2</div><div class="scl">In Transit</div></div>
+          <div class="sc3"><div class="scv">₹18,400</div><div class="scl">Total Spent</div></div>
+          <div class="sc3"><div class="scv">4.9 ⭐</div><div class="scl">Avg Rating</div></div>
+        </div>
+        <div class="cb">
+          <div class="cbt">Recent Orders</div>
+          <div class="or"><div class="oe" style="background:var(--sl)"><svg width="28" height="28" viewBox="0 0 28 28"><ellipse cx="14" cy="14" rx="12" ry="12" fill="#F0A06A" opacity=".3"/><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C8581A" opacity=".7"/><path d="M8 10 Q14 13 20 10" stroke="#9B3E0E" stroke-width="1" fill="none"/></svg></div><div class="oi"><div class="on2">Pochampally Double Ikat Silk Saree</div><div class="om">Apr 10 · Lalitha Devi, Pochampally</div></div><div style="text-align:right"><div class="op">₹3,200</div><span class="badge bgo">In Transit</span></div></div>
+          <div class="or"><div class="oe" style="background:var(--tl)"><svg width="28" height="28" viewBox="0 0 28 28"><ellipse cx="14" cy="14" rx="12" ry="12" fill="#4DA891" opacity=".2"/><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#1A6B5C" opacity=".7"/><path d="M10 14 Q14 11 18 14" stroke="#0D3D33" stroke-width="1" fill="none"/><path d="M10 17 Q14 14 18 17" stroke="#0D3D33" stroke-width="1" fill="none"/></svg></div><div class="oi"><div class="on2">Gadwal Pure Silk – Zari Pallu</div><div class="om">Mar 28 · Savitri Devi, Gadwal</div></div><div style="text-align:right"><div class="op">₹5,800</div><span class="badge bg">Delivered</span></div></div>
+          <div class="or"><div class="oe" style="background:var(--gl)"><svg width="28" height="28" viewBox="0 0 28 28"><ellipse cx="14" cy="14" rx="12" ry="12" fill="#C9920A" opacity=".2"/><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C9920A" opacity=".6"/><rect x="11" y="18" width="6" height="2" rx="1" fill="#7a5800" opacity=".8"/></svg></div><div class="oi"><div class="on2">Narayanpet Cotton – Temple Border</div><div class="om">Mar 15 · Ramaiah Nayak, Narayanpet</div></div><div style="text-align:right"><div class="op">₹1,400</div><span class="badge bg">Delivered</span></div></div>
+          <div class="or"><div class="oe" style="background:#f0e8f5"><svg width="28" height="28" viewBox="0 0 28 28"><ellipse cx="14" cy="14" rx="12" ry="12" fill="#9A4A9A" opacity=".15"/><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#7A2A7A" opacity=".55"/></svg></div><div class="oi"><div class="on2">Telia Rumal Double Ikat – Geometric</div><div class="om">Apr 12 · Venkat Rao, Puttapaka</div></div><div style="text-align:right"><div class="op">₹2,800</div><span class="badge bo">Weaving</span></div></div>
+        </div>
+      </div>
+      <div class="panel" id="buyer-wishlist">
+        <div class="pt">❤️ Wishlist</div>
+        <div class="pg" id="wlp"></div>
+      </div>
+      <div class="panel" id="buyer-track">
+        <div class="pt">🚚 Delivery Tracking</div>
+
+        <!-- AWB Search Bar -->
+        <div style="background:var(--ww);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+          <div style="flex:1">
+            <div style="font-size:11px;font-weight:600;color:var(--i3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Track by AWB / Order ID</div>
+            <div style="display:flex;gap:8px">
+              <input id="awb-input" style="flex:1;border:1px solid var(--bd);border-radius:8px;padding:9px 13px;font-size:13px;outline:none;background:var(--cream)" placeholder="Enter AWB number e.g. DL4829403" value="DL4829403"/>
+              <button onclick="searchAWB()" style="background:var(--s);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Track →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Selector Tabs -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px" id="order-tabs">
+          <button class="otab on" onclick="switchOrder(0,this)">
+            <div style="font-size:11px;font-weight:700">#WC204857</div>
+            <div style="font-size:10px;opacity:.7;margin-top:2px">Pochampally Ikat</div>
+          </button>
+          <button class="otab" onclick="switchOrder(1,this)">
+            <div style="font-size:11px;font-weight:700">#WC198234</div>
+            <div style="font-size:10px;opacity:.7;margin-top:2px">Telia Rumal</div>
+          </button>
+          <button class="otab" onclick="switchOrder(2,this)">
+            <div style="font-size:11px;font-weight:700">#WC183920</div>
+            <div style="font-size:10px;opacity:.7;margin-top:2px">Gadwal Silk</div>
+          </button>
+        </div>
+
+        <!-- Main Tracking Card -->
+        <div class="cb" id="track-main-card" style="padding:0;overflow:hidden">
+
+          <!-- Order Header -->
+          <div id="trk-header" style="padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;background:var(--cream)">
+            <div id="trk-prod-img" style="width:52px;height:52px;border-radius:10px;overflow:hidden;flex-shrink:0"></div>
+            <div style="flex:1">
+              <div id="trk-name" style="font-size:14px;font-weight:700;color:var(--ink)"></div>
+              <div id="trk-meta" style="font-size:12px;color:var(--i3);margin-top:3px"></div>
+            </div>
+            <div style="text-align:right">
+              <div id="trk-price" style="font-size:15px;font-weight:700;color:var(--s)"></div>
+              <div id="trk-badge" style="margin-top:4px"></div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div style="padding:16px 20px 0;background:var(--ww)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="font-size:12px;font-weight:600;color:var(--i2)">Delivery Progress</div>
+              <div id="trk-progress-pct" style="font-size:12px;font-weight:700;color:var(--s)"></div>
+            </div>
+            <div style="height:8px;background:var(--cream);border-radius:4px;overflow:hidden;margin-bottom:4px">
+              <div id="trk-progress-bar" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--s),var(--g));transition:width 1s ease"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--i4);margin-top:4px;margin-bottom:12px">
+              <span>Ordered</span><span>Weaving</span><span>Packed</span><span>In Transit</span><span>Delivered</span>
+            </div>
+          </div>
+
+          <!-- Live Map SVG -->
+          <div style="padding:0 20px 16px;background:var(--ww)">
+            <div style="border-radius:12px;overflow:hidden;border:1px solid var(--bd);position:relative">
+              <svg id="trk-map" viewBox="0 0 560 160" width="100%" style="display:block;background:linear-gradient(135deg,#E8F4E8,#E8F0F8)">
+                <!-- India simplified outline fill -->
+                <ellipse cx="280" cy="80" rx="240" ry="64" fill="#D8EED8" opacity=".5"/>
+                <!-- Route path -->
+                <path id="route-path" d="M 100 100 Q 200 40 460 80" fill="none" stroke="#D4C0A8" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <path id="route-done" d="M 100 100 Q 200 40 460 80" fill="none" stroke="var(--s)" stroke-width="2.5" stroke-dasharray="6 4" style="stroke-dashoffset:0"/>
+                <!-- City dots -->
+                <circle cx="100" cy="100" r="7" fill="var(--t)" opacity=".9"/>
+                <text x="100" y="118" text-anchor="middle" style="font-size:10px;fill:var(--ink);font-weight:600">Pochampally</text>
+                <circle cx="168" cy="76" r="5" fill="var(--t)" opacity=".7"/>
+                <text x="168" y="93" text-anchor="middle" style="font-size:9px;fill:var(--i3)">Hyderabad</text>
+                <circle cx="280" cy="56" r="5" fill="var(--t)" opacity=".7"/>
+                <text x="280" y="73" text-anchor="middle" style="font-size:9px;fill:var(--i3)">Nagpur</text>
+                <circle cx="380" cy="64" r="5" fill="var(--t)" opacity=".7"/>
+                <text x="380" y="81" text-anchor="middle" style="font-size:9px;fill:var(--i3)">Pune</text>
+                <circle cx="460" cy="80" r="7" fill="#1A6B5C" opacity=".9"/>
+                <text x="460" y="98" text-anchor="middle" style="font-size:10px;fill:var(--ink);font-weight:600">Mumbai</text>
+                <!-- Animated truck -->
+                <g id="truck-icon">
+                  <circle r="10" fill="var(--s)" opacity=".9"/>
+                  <text text-anchor="middle" dy="4" style="font-size:11px">🚚</text>
+                </g>
+                <!-- ETA badge -->
+                <rect id="eta-box" x="190" y="22" width="110" height="22" rx="11" fill="var(--s)"/>
+                <text id="eta-text" x="245" y="37" text-anchor="middle" style="font-size:10px;fill:#fff;font-weight:700">ETA: Apr 16</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Courier Info Row -->
+          <div id="trk-courier-row" style="padding:10px 20px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:var(--cream);border-top:1px solid var(--bd)">
+          </div>
+        </div>
+
+        <!-- Timeline Steps -->
+        <div class="cb" style="margin-top:14px">
+          <div class="cbt" style="display:flex;align-items:center;justify-content:space-between">
+            <span>📍 Shipment Journey</span>
+            <button onclick="toggleAllSteps()" id="expand-btn" style="font-size:11px;color:var(--s);border:none;background:none;cursor:pointer;font-weight:600">Collapse ▲</button>
+          </div>
+          <div id="trk-steps"></div>
+        </div>
+
+        <!-- Courier Details -->
+        <div class="cb" style="margin-top:14px" id="trk-courier-detail">
+        </div>
+
+        <!-- Notifications toggle -->
+        <div class="cb" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:14px 20px">
+          <div>
+            <div style="font-size:13px;font-weight:600">🔔 Delivery Notifications</div>
+            <div style="font-size:11px;color:var(--i3);margin-top:2px">Get SMS & app alerts for every update</div>
+          </div>
+          <div id="notif-toggle" onclick="toggleNotif()" style="width:44px;height:24px;background:var(--s);border-radius:12px;position:relative;cursor:pointer;transition:background .2s">
+            <div id="notif-knob" style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:23px;transition:left .2s"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="buyer-chat">
+        <div class="pt">💬 Chat with Weaver</div>
+        <div class="cb">
+          <div class="cbt"><div class="row"><div style="width:36px;height:36px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">👩</div><div><div style="font-size:13px;font-weight:600">Lalitha Devi</div><div style="font-size:11px;color:var(--t);font-weight:600">● Online · Pochampally</div></div></div></div>
+          <div class="chat-box">
+            <div class="cm ci2">Namaste ji! Your Pochampally Ikat saree is nearly complete. The diamond motifs have come out beautifully! 🙏<div class="ct">Apr 11, 3:15 PM</div></div>
+            <div class="cm co">That's wonderful Lalitha ji! Can I get indigo-dominant color for the body?<div class="ct">Apr 11, 3:22 PM</div></div>
+            <div class="cm ci2">Yes ji! Deep natural indigo body with red geometric border — traditional Pochampally double-ikat style. The natural dye took 2 rounds for extra richness.<div class="ct">Apr 11, 3:45 PM</div></div>
+            <div class="cm co">Perfect! Thank you so much. Can't wait 😊<div class="ct">Apr 11, 3:48 PM</div></div>
+            <div class="cm ci2">Your saree is packed and given to Delhivery! It will reach you in 4–5 days. Wishing you happiness wearing it 🥻✨<div class="ct">Apr 12, 9:15 AM</div></div>
+          </div>
+          <div class="cinp"><input class="ci3" placeholder="Type a message..."/><button class="csnd">Send →</button></div>
+        </div>
+      </div>
+      <div class="panel" id="buyer-profile">
+        <div class="pt">👤 My Profile</div>
+        <div class="cb"><div class="cbt">Personal Details</div><div class="fr"><div class="field"><label>Full Name</label><input value="Priya Sharma"></div><div class="field"><label>Mobile</label><input value="+91 98765 43210"></div></div><div class="fr"><div class="field"><label>Email</label><input value="priya@email.com"></div><div class="field"><label>City</label><input value="Mumbai, Maharashtra"></div></div><div class="field"><label>Delivery Address</label><textarea rows="2">Flat 304, Sunshine Apartments, Bandra West, Mumbai – 400050</textarea></div><div style="display:flex;gap:10px;margin-top:8px"><button class="bpri" onclick="toast('✅ Profile saved successfully!')">Save Changes</button><button class="bout">Change Password</button></div></div>
+      </div>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div class="panel" id="buyer-notif">
+        <div class="pt">🔔 Notifications</div>
+
+        <!-- Notification Settings -->
+        <div class="cb" style="margin-bottom:16px">
+          <div class="cbt">Notification Preferences</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">📦 Order Updates</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When weaver accepts, starts weaving, ships</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="order-updates"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">🚚 Delivery Tracking</div><div style="font-size:11px;color:var(--i3);margin-top:2px">Live updates when package moves to next hub</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="delivery"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">💬 Chat Messages</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When weavers reply to your messages</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="chat"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">💳 Payment Receipts</div><div style="font-size:11px;color:var(--i3);margin-top:2px">Confirmation for every transaction</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="payment"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">🏷️ Offers & Discounts</div><div style="font-size:11px;color:var(--i3);margin-top:2px">Special deals and festival offers</div></div>
+              <div class="ntog" onclick="toggleNtog(this)" data-label="offers"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+              <div><div style="font-size:13px;font-weight:600">📣 New Weaver Products</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When weavers you follow list new items</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="new-products"><div class="ntog-knob"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Notifications Feed -->
+        <div class="cb">
+          <div class="cbt" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Recent Notifications</span>
+            <button onclick="markAllRead()" style="font-size:11px;color:var(--s);border:none;background:none;cursor:pointer;font-weight:600">Mark all read</button>
+          </div>
+          <div id="notif-feed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WEAVER DASHBOARD ══════════ -->
+<div id="scr-weaver" class="scr">
+  <div class="dl">
+    <div class="dsb">
+      <div class="dsh"><div class="dua">L</div><div class="dun">Lalitha Devi</div><div class="dur">Master Weaver · Pochampally <span class="badge bg" style="font-size:10px;margin-left:4px">✓ Verified</span></div></div>
+      <div class="dni on" onclick="weaverNav('dash',this)"><span class="dnic">📊</span>Dashboard</div>
+      <div class="dni" onclick="weaverNav('products',this)"><span class="dnic">🥻</span>My Products</div>
+      <div class="dni" onclick="weaverNav('orders',this)"><span class="dnic">📦</span>Orders</div>
+      <div class="dni" onclick="weaverNav('upload',this)"><span class="dnic">➕</span>Add Product</div>
+      <div class="dni" onclick="weaverNav('wchat',this)"><span class="dnic">💬</span>Buyer Chats <span id="wchat-dot" style="background:var(--s);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px">2</span></div>
+      <div class="dni" onclick="weaverNav('wnotif',this)"><span class="dnic">🔔</span>Notifications <span id="wnotif-dot" style="background:var(--s);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px">4</span></div>
+      <div class="dni" onclick="weaverNav('earnings',this)"><span class="dnic">💰</span>Earnings</div>
+      <div class="dni" onclick="weaverNav('wprofile',this)"><span class="dnic">👩</span>My Profile</div>
+    </div>
+    <div class="dm">
+      <div class="panel on" id="weaver-dash">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:16px 20px;background:linear-gradient(135deg,var(--sl),var(--gl));border-radius:var(--r);border:1px solid var(--bd)">
+          <div style="font-size:32px">👩</div>
+          <div class="f1"><div style="font-size:15px;font-weight:700">Welcome back, Lalitha ji! 🙏</div><div style="font-size:13px;color:var(--i3);margin-top:2px">Pochampally Double Ikat Master · 28 years · Bhoodan Pochampally</div></div>
+          <span class="badge bg" style="padding:6px 14px">GI Certified</span>
+        </div>
+        <div class="sg2">
+          <div class="sc3"><div class="scv">₹14,200</div><div class="scl">This Month</div><div class="scc">↑ 18% vs last month</div></div>
+          <div class="sc3"><div class="scv">8</div><div class="scl">New Orders</div><div class="scc">↑ 3 this week</div></div>
+          <div class="sc3"><div class="scv">4.9 ⭐</div><div class="scl">Rating</div><div class="scc">127 reviews</div></div>
+          <div class="sc3"><div class="scv">12</div><div class="scl">Products Listed</div></div>
+          <div class="sc3"><div class="scv">₹86,400</div><div class="scl">Total Earned</div><div class="scc">↑ 32% YoY</div></div>
+          <div class="sc3"><div class="scv">342</div><div class="scl">Customers</div><div class="scc neg">78% repeat</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="cb">
+            <div class="cbt">Pending Orders</div>
+            <div class="or"><div class="oe" style="background:var(--sl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C8581A" opacity=".7"/><path d="M8 10 Q14 13 20 10" stroke="#9B3E0E" stroke-width="1.2" fill="none"/></svg></div><div class="oi"><div class="on2">Pochampally Ikat Silk – Blue</div><div class="om">Priya Sharma · Mumbai · ₹3,200</div></div><span class="badge bo">New</span></div>
+            <div class="or"><div class="oe" style="background:var(--gl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C9920A" opacity=".6"/></svg></div><div class="oi"><div class="on2">Ikat Cotton Dupatta</div><div class="om">Ananya R. · Delhi · ₹1,100</div></div><span class="badge bgo">Weaving</span></div>
+            <div class="or"><div class="oe" style="background:var(--tl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#1A6B5C" opacity=".6"/></svg></div><div class="oi"><div class="on2">Double Ikat Sico Fabric</div><div class="om">Meena K. · Bengaluru · ₹2,600</div></div><span class="badge bo">New</span></div>
+          </div>
+          <div class="cb">
+            <div class="cbt">Monthly Earnings</div>
+            <div class="mc"><svg viewBox="0 0 280 64" preserveAspectRatio="none"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C8581A" stop-opacity=".35"/><stop offset="100%" stop-color="#C8581A" stop-opacity="0"/></linearGradient></defs><polyline points="0,52 40,44 80,38 120,30 160,20 200,12 240,6 280,3" fill="none" stroke="#C8581A" stroke-width="2.5" stroke-linecap="round"/><polyline points="0,52 40,44 80,38 120,30 160,20 200,12 240,6 280,3 280,64 0,64" fill="url(#eg)"/></svg></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--i3)"><span>Oct</span><span>Dec</span><span>Feb</span><span>Apr</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="weaver-products">
+        <div class="pt">🥻 My Products</div>
+        <div class="cb">
+          <div class="cbt">Active Listings (12) <button class="bpri" style="padding:7px 16px;font-size:12px" onclick="weaverNav('upload',document.querySelectorAll('#scr-weaver .dni')[3])">+ Add Product</button></div>
+          <div class="pli"><div class="plimg" id="wpli1"></div><div class="oi"><div class="pln">Pochampally Ikat Silk – Indigo Diamond</div><div class="plm">₹3,200 · Stock: 3 · 24 sold · ⭐4.9</div></div><span class="badge bg">Live</span></div>
+          <div class="pli"><div class="plimg" id="wpli2"></div><div class="oi"><div class="pln">Double Ikat Cotton Saree – Geometric</div><div class="plm">₹1,800 · Stock: 5 · 18 sold · ⭐4.8</div></div><span class="badge bg">Live</span></div>
+          <div class="pli"><div class="plimg" id="wpli3"></div><div class="oi"><div class="pln">Telia Rumal – Traditional Red Black</div><div class="plm">₹2,400 · Stock: 2 · 9 sold · ⭐5.0</div></div><span class="badge bg">Live</span></div>
+          <div class="pli"><div class="plimg" id="wpli4"></div><div class="oi"><div class="pln">Ikat Sico Dupatta – Natural Dye</div><div class="plm">₹900 · Stock: 0 · 31 sold</div></div><span class="badge bgr">Sold Out</span></div>
+        </div>
+      </div>
+      <div class="panel" id="weaver-orders">
+        <div class="pt">📦 Incoming Orders</div>
+        <div class="cb">
+          <div class="cbt">Manage Orders</div>
+          <div class="or"><div class="oe" style="background:var(--sl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C8581A" opacity=".7"/></svg></div><div class="oi"><div class="on2">Pochampally Ikat Silk – Blue Diamond</div><div class="om">Priya Sharma · Mumbai · Apr 10</div></div><div style="display:flex;gap:6px"><button class="bpri" style="padding:6px 12px;font-size:11px" onclick="toast('✅ Order accepted! Weaving starts today.')">Accept</button><button class="bout" style="padding:6px 12px;font-size:11px" onclick="toast('❌ Order rejected.')">Reject</button></div></div>
+          <div class="or"><div class="oe" style="background:var(--gl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#C9920A" opacity=".6"/></svg></div><div class="oi"><div class="on2">Ikat Cotton Dupatta – Yellow Green</div><div class="om">Ananya R. · Delhi · Apr 11</div></div><span class="badge bgo">Weaving</span></div>
+          <div class="or"><div class="oe" style="background:var(--tl)"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 10 Q14 6 20 10 Q20 20 14 23 Q8 20 8 10Z" fill="#1A6B5C" opacity=".6"/></svg></div><div class="oi"><div class="on2">Double Ikat Sico Fabric</div><div class="om">Meena K. · Bengaluru · Apr 12</div></div><div style="display:flex;gap:6px"><button class="bpri" style="padding:6px 12px;font-size:11px" onclick="toast('✅ Order accepted!')">Accept</button><button class="bout" style="padding:6px 12px;font-size:11px" onclick="toast('❌ Order rejected.')">Reject</button></div></div>
+        </div>
+      </div>
+      <div class="panel" id="weaver-upload">
+        <div class="pt">➕ Add New Product</div>
+        <div class="cb"><div class="cbt">Photos & Video</div><div class="uz" onclick="toast('📷 Camera opened! (Demo mode)')"><div style="font-size:36px;margin-bottom:10px">📷</div><div style="font-size:14px;font-weight:600;color:var(--i2)">Tap to upload photos or video</div><div style="font-size:12px;color:var(--i4);margin-top:4px">Up to 5 images + 1 video · JPG, PNG, MP4</div></div><div class="ipr"><div class="ipv" id="upl1"></div><div class="ipv" id="upl2"></div><div class="ipv" style="border-style:dashed;font-size:24px;color:var(--i4)">+</div></div></div>
+        <div class="cb"><div class="cbt">Product Details</div><div class="field"><label>Product Name</label><input id="up-name" placeholder="e.g. Pochampally Ikat Silk Saree – Indigo Blue Diamond"></div><div class="fr"><div class="field"><label>Category</label><select><option>Sarees</option><option>Fabrics</option><option>Shawls</option><option>Dupatta</option></select></div><div class="field"><label>Weave Type</label><select><option>Pochampally Double Ikat</option><option>Gadwal Silk</option><option>Narayanpet Cotton</option><option>Telia Rumal</option></select></div></div><div class="fr"><div class="field"><label>Price (₹)</label><input type="number" id="up-price" placeholder="3200"></div><div class="field"><label>Stock Quantity</label><input type="number" placeholder="5"></div></div><div class="field"><label>Description</label><textarea rows="3" placeholder="Pure silk, hand-woven double-ikat saree. Natural indigo dye. Traditional Pochampally geometric motifs..."></textarea></div><div style="display:flex;gap:10px;margin-top:8px"><button class="bpri" onclick="toast('🎉 Product published successfully! It is now live.')">Publish Product</button><button class="bout" onclick="toast('💾 Draft saved! You can finish it later.')">Save Draft</button></div></div>
+      </div>
+      <div class="panel" id="weaver-earnings">
+        <div class="pt">💰 Earnings & Payouts</div>
+        <div class="sg2"><div class="sc3"><div class="scv">₹86,400</div><div class="scl">Lifetime Earned</div></div><div class="sc3"><div class="scv">₹14,200</div><div class="scl">This Month</div><div class="scc">↑ 18%</div></div><div class="sc3"><div class="scv">₹8,960</div><div class="scl">Next Payout (T+7)</div></div><div class="sc3"><div class="scv">8%</div><div class="scl">Platform Fee</div></div></div>
+        <div class="cb"><div class="cbt">Payout History</div><div class="or"><div class="oi"><div class="on2">Payout #P2840 – Apr 8</div><div class="om">6 orders · Bank A/C *4291</div></div><div style="text-align:right"><div class="op">₹6,720</div><span class="badge bg">Paid</span></div></div><div class="or"><div class="oi"><div class="on2">Payout #P2791 – Mar 28</div><div class="om">4 orders · Bank A/C *4291</div></div><div style="text-align:right"><div class="op">₹4,480</div><span class="badge bg">Paid</span></div></div><div class="or"><div class="oi"><div class="on2">Payout #P2734 – Mar 14</div><div class="om">5 orders · Bank A/C *4291</div></div><div style="text-align:right"><div class="op">₹5,600</div><span class="badge bg">Paid</span></div></div></div>
+      </div>
+      <div class="panel" id="weaver-wprofile">
+        <div class="pt">👩 My Weaver Profile</div>
+        <div class="cb"><div class="cbt">Artisan Details</div><div class="fr"><div class="field"><label>Full Name</label><input value="Lalitha Devi"></div><div class="field"><label>Mobile</label><input value="+91 94401 28374"></div></div><div class="fr"><div class="field"><label>Village</label><input value="Bhoodan Pochampally"></div><div class="field"><label>District</label><input value="Yadadri Bhuvanagiri, Telangana"></div></div><div class="field"><label>Craft Specialization</label><select><option>Pochampally Double Ikat</option><option>Gadwal Silk</option><option>Narayanpet Cotton</option><option>Telia Rumal</option></select></div><div class="field"><label>Years of Experience</label><input value="28 years"></div><div class="field"><label>Your Story (shown on public profile)</label><textarea rows="3">I learned weaving from my mother at age 12, at our family pit loom. Every thread I weave carries the memory of Pochampally's tradition. My double Ikat takes up to 15 days — but the moment a buyer wears it at their wedding, every hour was worth it.</textarea></div><div style="display:flex;gap:10px;margin-top:8px"><button class="bpri" onclick="toast('✅ Profile updated successfully!')">Save Profile</button></div></div>
+      </div>
+
+      <!-- ═══ WEAVER CHAT PANEL ═══ -->
+      <div class="panel" id="weaver-wchat">
+        <div class="pt">💬 Buyer Chats</div>
+
+        <!-- Conversation List -->
+        <div class="cb" style="padding:0;overflow:hidden;margin-bottom:14px">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--bd);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between">
+            Conversations
+            <span style="font-size:11px;color:var(--i3);font-weight:400">3 active chats</span>
+          </div>
+          <div id="wconv-list">
+            <div class="wconv-item on" onclick="openWConv(0,this)">
+              <div class="wconv-avatar" style="background:linear-gradient(135deg,#E8D0F0,#C8A0E0)">P</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:13px;font-weight:600">Priya Sharma</span>
+                  <span style="font-size:10px;color:var(--i4)">9:15 AM</span>
+                </div>
+                <div style="font-size:12px;color:var(--i3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">Your saree is packed and given to Delhivery!</div>
+                <div style="font-size:11px;color:var(--i4);margin-top:2px">Order #WC204857 · Pochampally Ikat</div>
+              </div>
+            </div>
+            <div class="wconv-item" onclick="openWConv(1,this)">
+              <div class="wconv-avatar" style="background:linear-gradient(135deg,#D0E8F0,#A0C8E0)">A</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:13px;font-weight:600">Ananya Rao</span>
+                  <span style="font-size:10px;color:var(--i4)">Yesterday</span>
+                </div>
+                <div style="font-size:12px;color:var(--i3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">Can you do the dupatta in yellow-green natural dye?</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+                  <span style="font-size:11px;color:var(--i4)">Order #WC204912 · Ikat Dupatta</span>
+                  <span style="background:var(--s);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">1</span>
+                </div>
+              </div>
+            </div>
+            <div class="wconv-item" onclick="openWConv(2,this)">
+              <div class="wconv-avatar" style="background:linear-gradient(135deg,#D0F0E0,#A0E0C0)">M</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:13px;font-weight:600">Meena Krishnan</span>
+                  <span style="font-size:10px;color:var(--i4)">Apr 10</span>
+                </div>
+                <div style="font-size:12px;color:var(--i3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">Is the sico fabric available in teal?</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+                  <span style="font-size:11px;color:var(--i4)">Order #WC198234 · Sico Fabric</span>
+                  <span style="background:var(--s);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Conversation -->
+        <div class="cb" style="padding:0;overflow:hidden">
+          <!-- Chat header -->
+          <div id="wchat-header" style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;background:var(--cream)">
+            <div id="wchat-avatar" style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#E8D0F0,#C8A0E0);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--sd);flex-shrink:0">P</div>
+            <div style="flex:1">
+              <div id="wchat-buyer-name" style="font-size:14px;font-weight:700">Priya Sharma</div>
+              <div id="wchat-order-ref" style="font-size:11px;color:var(--i3)">Order #WC204857 · Pochampally Ikat Silk Saree</div>
+            </div>
+            <div>
+              <div id="wchat-status" style="font-size:11px;font-weight:600;color:var(--t)">● Online</div>
+            </div>
+          </div>
+
+          <!-- Quick reply chips -->
+          <div id="wchat-quickreplies" style="padding:10px 14px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--bd);background:var(--ww)">
+            <span style="font-size:11px;color:var(--i3);align-self:center;flex-shrink:0">Quick:</span>
+          </div>
+
+          <!-- Messages area -->
+          <div id="wchat-messages" style="padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:260px;max-height:320px;overflow-y:auto;background:var(--cream)">
+          </div>
+
+          <!-- Order status update bar -->
+          <div style="padding:8px 14px;background:var(--gl);border-top:1px solid var(--bd);display:flex;align-items:center;gap:8px">
+            <span style="font-size:11px;font-weight:600;color:var(--g)">Update order status:</span>
+            <button onclick="weaverUpdateStatus('Weaving started 🪡')" style="padding:4px 10px;border-radius:14px;border:1px solid var(--g);background:var(--gl);font-size:11px;font-weight:600;color:var(--g);cursor:pointer">Weaving</button>
+            <button onclick="weaverUpdateStatus('Quality check done ✅')" style="padding:4px 10px;border-radius:14px;border:1px solid var(--g);background:var(--gl);font-size:11px;font-weight:600;color:var(--g);cursor:pointer">QC Done</button>
+            <button onclick="weaverUpdateStatus('Packed & ready to ship 📦')" style="padding:4px 10px;border-radius:14px;border:1px solid var(--g);background:var(--gl);font-size:11px;font-weight:600;color:var(--g);cursor:pointer">Packed</button>
+            <button onclick="weaverUpdateStatus('Shipped via Delhivery 🚚')" style="padding:4px 10px;border-radius:14px;border:1.5px solid var(--s);background:var(--sl);font-size:11px;font-weight:600;color:var(--sd);cursor:pointer">Shipped</button>
+          </div>
+
+          <!-- Input bar -->
+          <div style="padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:8px;align-items:flex-end;background:var(--ww)">
+            <div style="flex:1;position:relative">
+              <textarea id="wchat-input" rows="1" placeholder="Type your reply..." style="width:100%;border:1px solid var(--bd);border-radius:10px;padding:10px 40px 10px 12px;font-size:13px;outline:none;background:var(--cream);resize:none;font-family:inherit;line-height:1.5" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendWeaverMsg()}"></textarea>
+              <button onclick="toggleWEmoji()" style="position:absolute;right:8px;bottom:8px;background:none;border:none;font-size:16px;cursor:pointer;color:var(--i3)">😊</button>
+            </div>
+            <button onclick="sendWeaverMsg()" style="width:40px;height:40px;background:var(--s);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s" onmouseover="this.style.background='var(--sd)'" onmouseout="this.style.background='var(--s)'">➤</button>
+          </div>
+
+          <!-- Emoji picker (simple) -->
+          <div id="wemoji-picker" style="display:none;padding:10px 14px;border-top:1px solid var(--bd);background:var(--ww);flex-wrap:wrap;gap:6px">
+            🙏 😊 👍 🥻 ✅ 🎉 💛 🌸 🪡 📦 🚚 ⭐ 🙌 💐 🔔 ❤️
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ WEAVER NOTIFICATIONS PANEL ═══ -->
+      <div class="panel" id="weaver-wnotif">
+        <div class="pt">🔔 Notifications</div>
+
+        <!-- Notification Settings -->
+        <div class="cb" style="margin-bottom:16px">
+          <div class="cbt">Notification Preferences</div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">📦 New Order Received</div><div style="font-size:11px;color:var(--i3);margin-top:2px">Alert when a buyer places a new order</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="new-order"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">💬 Buyer Messages</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When a buyer sends you a chat message</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="buyer-messages"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">💰 Payment Received</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When your payout is processed</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="payment-received"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">⭐ New Review Posted</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When a buyer reviews your product</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="review"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)">
+              <div><div style="font-size:13px;font-weight:600">🚚 Pickup Scheduled</div><div style="font-size:11px;color:var(--i3);margin-top:2px">When courier schedules a pickup from you</div></div>
+              <div class="ntog on" onclick="toggleNtog(this)" data-label="pickup"><div class="ntog-knob"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+              <div><div style="font-size:13px;font-weight:600">📢 Platform Announcements</div><div style="font-size:11px;color:var(--i3);margin-top:2px">WeaveConnect updates, new features</div></div>
+              <div class="ntog" onclick="toggleNtog(this)" data-label="announcements"><div class="ntog-knob"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Feed -->
+        <div class="cb">
+          <div class="cbt" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Recent Notifications</span>
+            <button onclick="markWeaverNotifsRead()" style="font-size:11px;color:var(--s);border:none;background:none;cursor:pointer;font-weight:600">Mark all read</button>
+          </div>
+          <div id="wnotif-feed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   i18n — MULTILANGUAGE TRANSLATIONS
+═══════════════════════════════════ */
+const I18N = {
+  en: {
+    nav_sub:'Handloom Marketplace', nav_home:'Home', nav_shop:'🔍 Shop',
+    nav_stories:'Weaver Stories', nav_buyer:'Buyer Dashboard',
+    nav_weaver:'Weaver Dashboard', nav_sell:'Sell on WeaveConnect',
+    login_title:'WeaveConnect', login_sub:"India's Handloom Marketplace",
+    role_buyer:"🛍️ I'm a Buyer", role_weaver:"🧵 I'm a Weaver",
+    lbl_mobile:'Mobile Number', lbl_otp_hint:"We'll send a 4-digit OTP to verify",
+    btn_send_otp:'Send OTP 📱', btn_verify:'Verify & Login ✓',
+    btn_google:'Continue with Google', btn_resend:'Resend OTP',
+    lbl_enter_otp:'Enter OTP', lbl_or:'or',
+    lbl_village:'Village / Town', lbl_craft:'Select Your Craft',
+    lbl_weaver_kyc:'KYC verification required · Aadhaar + Bank details',
+    lbl_terms:"By continuing you agree to WeaveConnect's Terms & Privacy",
+    hero_tag:'🏅 GI-Tagged Handlooms · Directly from Weavers',
+    hero_title:"India's Finest <span>Handloom Sarees</span> Without Middlemen",
+    hero_desc:'WeaveConnect connects you directly to 10,000+ weaving families across Telangana.',
+    btn_shop_now:'Shop Now →', btn_meet:'Meet the Weavers',
+    stat_families:'Weaver Families', stat_villages:'Villages', stat_gi:'Since 2004',
+    sec_featured:'Featured', sec_sarees:'Sarees', sec_featured_sub:'Handpicked from GI-verified artisans',
+    sec_stories:'Weaver', sec_stories2:'Stories',
+    sec_stories_sub:"Real artisans. Generations of skill. From Telangana's villages to your wardrobe.",
+    search_title:'Find Your Perfect Handloom',
+    search_sub:'Search 1,200+ products from 842 verified weavers',
+    search_ph:'Try: Pochampally Ikat, Gadwal zari, Narayanpet cotton...',
+    filter_all_cat:'All Categories', filter_all_loc:'All Locations',
+    filter_any_price:'Any Price', filter_silk:'Silk', filter_cotton:'Cotton',
+    filter_gi:'GI Tagged', filter_natural:'Natural Dye', filter_wedding:'Wedding',
+    voices_title:'Voices from the Loom',
+    voices_desc:'Behind every saree is a family, a village, and centuries of knowledge.',
+    gi_title:'What makes a GI-tagged saree special?',
+    btn_view_all:'View All →', btn_all_stories:'All Stories →',
+    logout:'Logout'
+  },
+  te: {
+    nav_sub:'చేనేత బజారు', nav_home:'హోమ్', nav_shop:'🔍 షాప్',
+    nav_stories:'చేనేత కథలు', nav_buyer:'కొనుగోలుదారు',
+    nav_weaver:'చేనేత కారుడు', nav_sell:'అమ్మకానికి చేరండి',
+    login_title:'వీవ్ కనెక్ట్', login_sub:'భారతదేశ చేనేత మార్కెట్',
+    role_buyer:'🛍️ నేను కొనుగోలుదారుని', role_weaver:'🧵 నేను చేనేత కారుని',
+    lbl_mobile:'మొబైల్ నంబర్', lbl_otp_hint:'మీ నంబర్‌కి OTP వస్తుంది',
+    btn_send_otp:'OTP పంపండి 📱', btn_verify:'ధృవీకరించు ✓',
+    btn_google:'Google తో కొనసాగండి', btn_resend:'OTP మళ్ళీ పంపండి',
+    lbl_enter_otp:'OTP నమోదు చేయండి', lbl_or:'లేదా',
+    lbl_village:'గ్రామం / పట్టణం', lbl_craft:'మీ చేనేత రకం',
+    lbl_weaver_kyc:'KYC అవసరం · ఆధార్ + బ్యాంక్ వివరాలు',
+    lbl_terms:'కొనసాగడం ద్వారా మీరు నిబంధనలకు అంగీకరిస్తున్నారు',
+    hero_tag:'🏅 GI గుర్తింపు · చేనేత కారుల నుండి నేరుగా',
+    hero_title:'భారతదేశంలో అత్యుత్తమ <span>చేనేత చీరలు</span> మధ్యవర్తులు లేకుండా',
+    hero_desc:'వీవ్ కనెక్ట్ మిమ్మల్ని తెలంగాణలో 10,000+ చేనేత కుటుంబాలతో నేరుగా కలుపుతుంది.',
+    btn_shop_now:'ఇప్పుడే కొనండి →', btn_meet:'చేనేత కారులను కలవండి',
+    stat_families:'చేనేత కుటుంబాలు', stat_villages:'గ్రామాలు', stat_gi:'2004 నుండి',
+    sec_featured:'ప్రత్యేక', sec_sarees:'చీరలు', sec_featured_sub:'GI ధృవీకరించిన చేనేత కారుల నుండి',
+    sec_stories:'చేనేత', sec_stories2:'కథలు',
+    sec_stories_sub:'ప్రతి చీర వెనక ఒక కుటుంబం, ఒక గ్రామం, శతాబ్దాల నైపుణ్యం ఉంది.',
+    search_title:'మీ చీరను వెతకండి',
+    search_sub:'842 ధృవీకరించిన చేనేత కారుల నుండి 1,200+ ఉత్పత్తులు',
+    search_ph:'ఉదా: పోచంపల్లి ఇకత్, గద్వాల్ జరీ...',
+    filter_all_cat:'అన్ని వర్గాలు', filter_all_loc:'అన్ని ప్రదేశాలు',
+    filter_any_price:'ఏ ధర అయినా', filter_silk:'సిల్క్', filter_cotton:'కాటన్',
+    filter_gi:'GI గుర్తింపు', filter_natural:'సహజ రంగు', filter_wedding:'పెళ్ళి',
+    voices_title:'మగ్గం నుండి స్వరాలు',
+    voices_desc:'ప్రతి చీర వెనక ఒక కుటుంబం, ఒక గ్రామం, శతాబ్దాల జ్ఞానం ఉంది.',
+    gi_title:'GI గుర్తింపు చీర ప్రత్యేకత ఏమిటి?',
+    btn_view_all:'అన్నీ చూడండి →', btn_all_stories:'అన్ని కథలు →',
+    logout:'లాగ్అవుట్'
+  },
+  hi: {
+    nav_sub:'हथकरघा बाज़ार', nav_home:'होम', nav_shop:'🔍 खरीदें',
+    nav_stories:'बुनकर की कहानियाँ', nav_buyer:'खरीदार डैशबोर्ड',
+    nav_weaver:'बुनकर डैशबोर्ड', nav_sell:'WeaveConnect पर बेचें',
+    login_title:'वीव कनेक्ट', login_sub:'भारत का हथकरघा बाज़ार',
+    role_buyer:'🛍️ मैं खरीदार हूँ', role_weaver:'🧵 मैं बुनकर हूँ',
+    lbl_mobile:'मोबाइल नंबर', lbl_otp_hint:'आपके नंबर पर OTP भेजा जाएगा',
+    btn_send_otp:'OTP भेजें 📱', btn_verify:'सत्यापित करें ✓',
+    btn_google:'Google से जारी रखें', btn_resend:'OTP फिर भेजें',
+    lbl_enter_otp:'OTP दर्ज करें', lbl_or:'या',
+    lbl_village:'गाँव / शहर', lbl_craft:'अपनी बुनाई शिल्प चुनें',
+    lbl_weaver_kyc:'KYC आवश्यक · आधार + बैंक विवरण चाहिए',
+    lbl_terms:'जारी रखकर आप हमारी शर्तों से सहमत होते हैं',
+    hero_tag:'🏅 GI टैग हथकरघा · बुनकरों से सीधे',
+    hero_title:'भारत की सर्वश्रेष्ठ <span>हथकरघा साड़ियाँ</span> बिना बिचौलियों के',
+    hero_desc:'WeaveConnect आपको तेलंगाना में 10,000+ बुनकर परिवारों से सीधे जोड़ता है।',
+    btn_shop_now:'अभी खरीदें →', btn_meet:'बुनकरों से मिलें',
+    stat_families:'बुनकर परिवार', stat_villages:'गाँव', stat_gi:'2004 से',
+    sec_featured:'विशेष', sec_sarees:'साड़ियाँ', sec_featured_sub:'GI सत्यापित कारीगरों से',
+    sec_stories:'बुनकर', sec_stories2:'कहानियाँ',
+    sec_stories_sub:'हर साड़ी के पीछे एक परिवार, एक गाँव, और सदियों का ज्ञान है।',
+    search_title:'अपनी साड़ी खोजें',
+    search_sub:'842 सत्यापित बुनकरों से 1,200+ उत्पाद',
+    search_ph:'जैसे: पोचमपल्ली इकत, गद्वाल जरी, नारायणपेट सूती...',
+    filter_all_cat:'सभी श्रेणियाँ', filter_all_loc:'सभी स्थान',
+    filter_any_price:'कोई भी मूल्य', filter_silk:'रेशम', filter_cotton:'सूती',
+    filter_gi:'GI टैग', filter_natural:'प्राकृतिक रंग', filter_wedding:'शादी',
+    voices_title:'करघे की आवाज़ें',
+    voices_desc:'हर साड़ी के पीछे एक परिवार, एक गाँव, और सदियों का ज्ञान छुपा है।',
+    gi_title:'GI टैग साड़ी की विशेषता क्या है?',
+    btn_view_all:'सभी देखें →', btn_all_stories:'सभी कहानियाँ →',
+    logout:'लॉगआउट'
+  }
+};
+
+let currentLang = 'en';
+let currentUser = null; // {role:'buyer'|'weaver', name, mobile}
+
+function t(key) { return I18N[currentLang][key] || I18N['en'][key] || key; }
+
+function applyLang() {
+  const L = I18N[currentLang] || I18N.en;
+
+  // 1. All data-i18n elements (login form, labels, buttons)
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = L[key] || I18N.en[key] || '';
+    if (!val) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+    else el.innerHTML = val;
+  });
+
+  // 2. NAV tabs
+  const navKeys = ['nav_home','nav_shop','nav_stories','nav_buyer','nav_weaver'];
+  document.querySelectorAll('#main-nav .nt').forEach((tab,i) => {
+    if (navKeys[i]) tab.textContent = L[navKeys[i]] || I18N.en[navKeys[i]];
+  });
+  const sellBtn = document.querySelector('#main-nav .nb');
+  if (sellBtn) sellBtn.textContent = L.nav_sell;
+
+  // 3. HERO
+  const heroTag = document.querySelector('.htag');
+  if (heroTag) heroTag.textContent = L.hero_tag;
+  const heroTitle = document.querySelector('.htitle');
+  if (heroTitle) heroTitle.innerHTML = L.hero_title;
+  const heroDesc = document.querySelector('.hdesc');
+  if (heroDesc) heroDesc.textContent = L.hero_desc;
+  document.querySelectorAll('.hbp').forEach(b => b.textContent = L.btn_shop_now);
+  document.querySelectorAll('.hbo').forEach(b => b.textContent = L.btn_meet);
+  const hslEls = document.querySelectorAll('.hsl');
+  ['stat_families','stat_villages','stat_gi'].forEach((k,i) => { if(hslEls[i]) hslEls[i].textContent = L[k]; });
+
+  // 4. HOME section headings
+  const homeSts = document.querySelectorAll('#scr-home .st');
+  if (homeSts[0]) homeSts[0].innerHTML = `${L.sec_featured} <span>${L.sec_sarees}</span>`;
+  if (homeSts[1]) homeSts[1].innerHTML = `${L.sec_stories} <span>${L.sec_stories2}</span>`;
+  const homeSubs = document.querySelectorAll('#scr-home .ss');
+  if (homeSubs[0]) homeSubs[0].textContent = L.sec_featured_sub;
+  if (homeSubs[1]) homeSubs[1].textContent = L.sec_stories_sub;
+  const homeSaBtns = document.querySelectorAll('#scr-home .sa');
+  if (homeSaBtns[0]) homeSaBtns[0].textContent = L.btn_view_all || 'View All →';
+  if (homeSaBtns[1]) homeSaBtns[1].textContent = L.btn_all_stories || 'All Stories →';
+
+  // 5. SEARCH screen
+  const srchTitle = document.querySelector('.srch-title');
+  if (srchTitle) srchTitle.textContent = L.search_title;
+  const srchSub = document.querySelector('.srch-sub');
+  if (srchSub) srchSub.textContent = L.search_sub;
+  const sinp = document.getElementById('sinp');
+  if (sinp) sinp.placeholder = L.search_ph;
+  const fcat = document.getElementById('fcat'); if(fcat) fcat.options[0].text = L.filter_all_cat;
+  const floc = document.getElementById('floc'); if(floc) floc.options[0].text = L.filter_all_loc;
+  const fpri = document.getElementById('fpri'); if(fpri) fpri.options[0].text = L.filter_any_price;
+  const ftagKeys = ['filter_silk','filter_cotton','filter_gi','filter_natural','filter_wedding'];
+  document.querySelectorAll('.sbody .ftag').forEach((tag,i) => {
+    if(ftagKeys[i]) tag.textContent = L[ftagKeys[i]];
+  });
+  // Search screen "View All" button
+  const searchSa = document.querySelector('#scr-search + .sec .sa, #scr-search .sa');
+
+  // 6. STORIES screen header
+  const storiesHeader = document.querySelector('#scr-stories > div:first-child');
+  if (storiesHeader) {
+    const els = storiesHeader.querySelectorAll('div');
+    // find the large title div and desc div by font-size style
+    els.forEach(el => {
+      if (el.style.fontSize === '36px' || el.textContent.includes('Voices') || el.textContent.includes('Loom') || el.textContent.includes('మగ్గం') || el.textContent.includes('करघे')) {
+        el.textContent = L.voices_title;
+      }
+      if (el.style.fontSize === '15px' || el.textContent.includes('Behind every') || el.textContent.includes('ప్రతి చీర') || el.textContent.includes('हर साड़ी')) {
+        el.textContent = L.voices_desc;
+      }
+    });
+  }
+
+  // 7. GI band description
+  const giTitle = document.querySelector('.gi-title');
+  if (giTitle) giTitle.textContent = L.gi_title || 'What makes a GI-tagged saree special?';
+
+  // 8. Sync login lang pills with main lang buttons
+  document.querySelectorAll('.lang-pill').forEach(p => {
+    const txt = p.textContent.trim();
+    p.classList.toggle('on',
+      (currentLang==='en' && (txt==='English')) ||
+      (currentLang==='te' && txt==='తెలుగు') ||
+      (currentLang==='hi' && txt==='हिन्दी')
+    );
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('on',
+      (currentLang==='en' && b.textContent==='EN') ||
+      (currentLang==='te' && b.textContent==='తె') ||
+      (currentLang==='hi' && b.textContent==='हि')
+    );
+  });
+}
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  applyLang();
+  showToast(lang==='te'?'భాష మార్చబడింది 🙏':lang==='hi'?'भाषा बदली गई 🙏':'Language changed to English 🙏');
+}
+
+function setLoginLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-pill').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  applyLang();
+}
+
+/* ═══════════════════════════════════
+   LOGIN LOGIC
+═══════════════════════════════════ */
+let loginRole = 'buyer';
+let otpTimerInterval;
+
+function switchLoginRole(role, btn) {
+  loginRole = role;
+  document.querySelectorAll('.login-tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('login-buyer-form').style.display = role==='buyer' ? 'block' : 'none';
+  document.getElementById('login-weaver-form').style.display = role==='weaver' ? 'block' : 'none';
+}
+
+function sendOTP(role) {
+  const inp = document.getElementById(role+'-mobile');
+  const val = inp ? inp.value.trim() : '';
+  if (val.length < 10) {
+    showToast('⚠️ Please enter a valid mobile number');
+    inp.focus(); return;
+  }
+  // Show weaver extra fields on first send
+  if (role === 'weaver') {
+    document.getElementById('weaver-extra').style.display = 'block';
+  }
+  // Switch to OTP step
+  document.getElementById('login-step1-'+role).style.display = 'none';
+  document.getElementById('login-step2-'+role).style.display = 'block';
+  const sentEl = document.getElementById(role+'-otp-sent-to');
+  if (sentEl) sentEl.textContent = 'Sent to '+val;
+  // Auto-fill demo OTP
+  setTimeout(() => {
+    const boxes = role==='buyer'
+      ? ['otp1','otp2','otp3','otp4']
+      : ['wotp1','wotp2','wotp3','wotp4'];
+    const digits = ['4','2','7','1'];
+    boxes.forEach((id,i) => { const el=document.getElementById(id); if(el) el.value=digits[i]; });
+    showToast('📱 OTP sent! Demo: 4271');
+  }, 600);
+  startOTPTimer();
+}
+
+function startOTPTimer() {
+  clearInterval(otpTimerInterval);
+  let secs = 30;
+  const timerEl = document.getElementById('otp-timer');
+  if (timerEl) timerEl.textContent = secs+'s';
+  otpTimerInterval = setInterval(() => {
+    secs--;
+    if (timerEl) timerEl.textContent = secs > 0 ? secs+'s' : '';
+    if (secs <= 0) clearInterval(otpTimerInterval);
+  }, 1000);
+}
+
+function resendOTP() {
+  showToast('📱 OTP resent!');
+  startOTPTimer();
+}
+
+function verifyOTP(role) {
+  const boxes = role==='buyer'
+    ? ['otp1','otp2','otp3','otp4']
+    : ['wotp1','wotp2','wotp3','wotp4'];
+  const code = boxes.map(id => { const el=document.getElementById(id); return el?el.value:''; }).join('');
+  if (code.length < 4) { showToast('⚠️ Please enter all 4 OTP digits'); return; }
+  clearInterval(otpTimerInterval);
+  currentUser = {
+    role,
+    name: role==='buyer' ? 'Priya Sharma' : 'Lalitha Devi',
+    mobile: role==='buyer' ? '+91 98765 43210' : '+91 94401 28374'
+  };
+  showToast(role==='buyer' ? '🎉 Welcome Priya! Login successful' : '🎉 Welcome Lalitha ji! Login successful');
+  setTimeout(() => {
+    document.getElementById('scr-login').style.display = 'none';
+    document.getElementById('main-nav').style.display = 'flex';
+    updateNavForUser();
+    applyLang();
+    // Route each role to their own dashboard
+    if (role === 'weaver') {
+      show('weaver');
+      // ensure weaver dash panel is active
+      weaverNav('dash', document.querySelectorAll('#scr-weaver .dni')[0]);
+    } else {
+      show('home');
+    }
+  }, 500);
+}
+
+function googleLogin() {
+  currentUser = { role: 'buyer', name: 'Priya Sharma', mobile: '+91 98765 43210' };
+  showToast('🎉 Signed in with Google!');
+  setTimeout(() => {
+    document.getElementById('scr-login').style.display = 'none';
+    document.getElementById('main-nav').style.display = 'flex';
+    updateNavForUser();
+    applyLang();
+    show('home');
+  }, 500);
+}
+
+function updateNavForUser() {
+  // Add user chip + logout to nav
+  const nav = document.getElementById('main-nav');
+  if (!nav.querySelector('.user-chip')) {
+    const chip = document.createElement('div');
+    chip.className = 'user-chip';
+    chip.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--cream);border-radius:20px;border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--i2);margin-left:4px';
+    chip.innerHTML = `<span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--s),var(--g));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700">${currentUser.name[0]}</span>${currentUser.name.split(' ')[0]} <button onclick="doLogout()" style="background:none;border:none;color:var(--i4);cursor:pointer;font-size:11px;padding:0 0 0 4px" title="Logout">✕</button>`;
+    nav.appendChild(chip);
+  }
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('scr-login').style.display = 'block';
+  document.getElementById('main-nav').style.display = 'none';
+  const chip = document.querySelector('.user-chip');
+  if (chip) chip.remove();
+  // Reset OTP forms
+  ['login-step1-buyer','login-step1-weaver'].forEach(id => { const el=document.getElementById(id); if(el) el.style.display='block'; });
+  ['login-step2-buyer','login-step2-weaver'].forEach(id => { const el=document.getElementById(id); if(el) el.style.display='none'; });
+  document.getElementById('weaver-extra').style.display = 'none';
+  showToast('👋 Logged out successfully');
+}
+
+function otpNext(el, nextId) {
+  if (el.value && nextId) {
+    const next = document.getElementById(nextId);
+    if (next) next.focus();
+  }
+}
+
+function otpBack(e, el, prevId) {
+  if (e.key === 'Backspace' && !el.value && prevId) {
+    const prev = document.getElementById(prevId);
+    if (prev) { prev.value=''; prev.focus(); }
+  }
+}
+
+
+const SVGs = {
+  // Pochampally Indigo – diamond ikat pattern
+  pochampally_indigo: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#1A3A6B"/>
+    <rect width="200" height="200" fill="url(#pi1)"/>
+    <defs>
+      <pattern id="pi1" patternUnits="userSpaceOnUse" width="40" height="40">
+        <polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="#C8A05A" stroke-width="1.5" opacity=".7"/>
+        <polygon points="20,8 32,20 20,32 8,20" fill="#3A5FA8" opacity=".8"/>
+        <circle cx="20" cy="20" r="3" fill="#E8C060" opacity=".9"/>
+        <line x1="20" y1="2" x2="20" y2="38" stroke="#C8A05A" stroke-width=".5" opacity=".4"/>
+        <line x1="2" y1="20" x2="38" y2="20" stroke="#C8A05A" stroke-width=".5" opacity=".4"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="160" width="200" height="40" fill="#C8581A" opacity=".85"/>
+    <rect x="0" y="160" width="200" height="5" fill="#E8C060"/>
+    <rect x="0" y="195" width="200" height="5" fill="#E8C060"/>
+    <rect x="0" y="170" width="200" height="2" fill="#E8C060" opacity=".5"/>
+    <rect x="0" y="178" width="200" height="2" fill="#E8C060" opacity=".5"/>
+    <rect x="0" y="186" width="200" height="2" fill="#E8C060" opacity=".5"/>
+  </svg>`,
+
+  // Gadwal Gold Silk – zari border
+  gadwal_gold: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#8B1A3A"/>
+    <defs>
+      <pattern id="gg1" patternUnits="userSpaceOnUse" width="30" height="30">
+        <rect width="30" height="30" fill="none"/>
+        <circle cx="15" cy="15" r="5" fill="none" stroke="#D4A017" stroke-width="1.2" opacity=".6"/>
+        <path d="M7 7 Q15 0 23 7 Q30 15 23 23 Q15 30 7 23 Q0 15 7 7" fill="none" stroke="#D4A017" stroke-width=".8" opacity=".4"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#gg1)"/>
+    <rect x="0" y="150" width="200" height="50" fill="#C9920A" opacity=".9"/>
+    <rect x="0" y="150" width="200" height="6" fill="#FFD700"/>
+    <rect x="0" y="194" width="200" height="6" fill="#FFD700"/>
+    <defs>
+      <pattern id="gg2" patternUnits="userSpaceOnUse" width="20" height="20">
+        <path d="M10 2 L14 8 L20 8 L15 13 L17 19 L10 15 L3 19 L5 13 L0 8 L6 8Z" fill="#FFD700" opacity=".7" transform="scale(0.6) translate(3,2)"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="156" width="200" height="38" fill="url(#gg2)"/>
+  </svg>`,
+
+  // Narayanpet Cotton – temple border maroon
+  narayanpet_maroon: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#F5EDD5"/>
+    <defs>
+      <pattern id="np1" patternUnits="userSpaceOnUse" width="24" height="24">
+        <line x1="0" y1="12" x2="24" y2="12" stroke="#E8C08A" stroke-width=".7" opacity=".5"/>
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#E8C08A" stroke-width=".7" opacity=".5"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#np1)"/>
+    <rect x="0" y="152" width="200" height="48" fill="#8B1A1A"/>
+    <rect x="0" y="152" width="200" height="5" fill="#FFE070"/>
+    <defs>
+      <pattern id="np2" patternUnits="userSpaceOnUse" width="24" height="24">
+        <path d="M12 4 L16 8 L16 14 L20 14 L20 22 L4 22 L4 14 L8 14 L8 8Z" fill="#FFE070" opacity=".5" transform="scale(0.7) translate(1,2)"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="157" width="200" height="38" fill="url(#np2)"/>
+    <rect x="0" y="195" width="200" height="5" fill="#FFE070"/>
+  </svg>`,
+
+  // Telia Rumal – red black geometric
+  telia_rumal: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#F2E8D8"/>
+    <defs>
+      <pattern id="tr1" patternUnits="userSpaceOnUse" width="40" height="40">
+        <rect width="40" height="40" fill="none"/>
+        <rect x="8" y="8" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+        <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="#8B1A1A" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="3" fill="#8B1A1A" opacity=".8"/>
+        <circle cx="8" cy="8" r="2" fill="#1A1A1A" opacity=".6"/>
+        <circle cx="32" cy="8" r="2" fill="#1A1A1A" opacity=".6"/>
+        <circle cx="8" cy="32" r="2" fill="#1A1A1A" opacity=".6"/>
+        <circle cx="32" cy="32" r="2" fill="#1A1A1A" opacity=".6"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#tr1)"/>
+    <rect x="0" y="0" width="200" height="12" fill="#8B1A1A"/>
+    <rect x="0" y="188" width="200" height="12" fill="#8B1A1A"/>
+    <rect x="0" y="0" width="12" height="200" fill="#1A1A1A" opacity=".7"/>
+    <rect x="188" y="0" width="12" height="200" fill="#1A1A1A" opacity=".7"/>
+  </svg>`,
+
+  // Pochampally floral chevron
+  pochampally_floral: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#2D5A3A"/>
+    <defs>
+      <pattern id="pf1" patternUnits="userSpaceOnUse" width="40" height="40">
+        <path d="M0 10 L10 0 L20 10 L30 0 L40 10" stroke="#90C878" stroke-width="2" fill="none" opacity=".7"/>
+        <path d="M0 20 L10 10 L20 20 L30 10 L40 20" stroke="#C8E8B8" stroke-width="2" fill="none" opacity=".5"/>
+        <path d="M0 30 L10 20 L20 30 L30 20 L40 30" stroke="#90C878" stroke-width="2" fill="none" opacity=".7"/>
+        <circle cx="10" cy="20" r="2.5" fill="#E8D070" opacity=".8"/>
+        <circle cx="30" cy="20" r="2.5" fill="#E8D070" opacity=".8"/>
+        <circle cx="20" cy="10" r="2" fill="#FFB870" opacity=".6"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#pf1)"/>
+    <rect x="0" y="160" width="200" height="40" fill="#C8581A" opacity=".75"/>
+    <rect x="0" y="160" width="200" height="4" fill="#E8D070"/>
+    <rect x="0" y="196" width="200" height="4" fill="#E8D070"/>
+  </svg>`,
+
+  // Gadwal Peacock Dupatta
+  gadwal_dupatta: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#4A2080"/>
+    <defs>
+      <pattern id="gd1" patternUnits="userSpaceOnUse" width="50" height="50">
+        <ellipse cx="25" cy="22" rx="8" ry="12" fill="none" stroke="#B060E0" stroke-width="1.2" opacity=".6"/>
+        <circle cx="25" cy="15" r="4" fill="#40C8B0" opacity=".5"/>
+        <line x1="25" y1="34" x2="18" y2="44" stroke="#B060E0" stroke-width="1" opacity=".5"/>
+        <line x1="25" y1="34" x2="25" y2="48" stroke="#B060E0" stroke-width="1" opacity=".5"/>
+        <line x1="25" y1="34" x2="32" y2="44" stroke="#B060E0" stroke-width="1" opacity=".5"/>
+        <circle cx="25" cy="13" r="2" fill="#FFD700" opacity=".8"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#gd1)"/>
+    <rect x="0" y="155" width="200" height="45" fill="#C9920A" opacity=".8"/>
+    <rect x="0" y="155" width="200" height="5" fill="#FFD700" opacity=".9"/>
+  </svg>`,
+
+  // Pochampally Sico Red diamond
+  sico_red: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#C8180A"/>
+    <defs>
+      <pattern id="sr1" patternUnits="userSpaceOnUse" width="32" height="32">
+        <polygon points="16,2 30,16 16,30 2,16" fill="none" stroke="#FFE8A0" stroke-width="1.5" opacity=".6"/>
+        <polygon points="16,7 25,16 16,25 7,16" fill="#E83A20" opacity=".7"/>
+        <circle cx="16" cy="16" r="2.5" fill="#FFD700" opacity=".9"/>
+        <line x1="16" y1="0" x2="16" y2="32" stroke="#FFE8A0" stroke-width=".5" opacity=".3"/>
+        <line x1="0" y1="16" x2="32" y2="16" stroke="#FFE8A0" stroke-width=".5" opacity=".3"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#sr1)"/>
+    <rect x="0" y="155" width="200" height="45" fill="#1A3A6B" opacity=".85"/>
+    <rect x="0" y="155" width="200" height="5" fill="#FFD700"/>
+    <rect x="0" y="195" width="200" height="5" fill="#FFD700"/>
+  </svg>`,
+
+  // Narayanpet Shawl natural dye
+  narayanpet_shawl: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <rect width="200" height="200" fill="#A85820"/>
+    <defs>
+      <pattern id="ns1" patternUnits="userSpaceOnUse" width="20" height="20">
+        <line x1="0" y1="10" x2="20" y2="10" stroke="#D4A060" stroke-width="1.5" opacity=".5"/>
+        <line x1="10" y1="0" x2="10" y2="20" stroke="#D4A060" stroke-width="1.5" opacity=".5"/>
+        <circle cx="10" cy="10" r="2" fill="#F0C880" opacity=".6"/>
+        <circle cx="0" cy="0" r="1.5" fill="#F0C880" opacity=".4"/>
+        <circle cx="20" cy="0" r="1.5" fill="#F0C880" opacity=".4"/>
+        <circle cx="0" cy="20" r="1.5" fill="#F0C880" opacity=".4"/>
+        <circle cx="20" cy="20" r="1.5" fill="#F0C880" opacity=".4"/>
+      </pattern>
+    </defs>
+    <rect width="200" height="200" fill="url(#ns1)"/>
+    <rect x="0" y="0" width="200" height="16" fill="#2A4A1A" opacity=".8"/>
+    <rect x="0" y="184" width="200" height="16" fill="#2A4A1A" opacity=".8"/>
+    <rect x="0" y="4" width="200" height="4" fill="#90C060" opacity=".7"/>
+    <rect x="0" y="192" width="200" height="4" fill="#90C060" opacity=".7"/>
+  </svg>`,
+};
+
+// Weaver story background SVGs
+const WeaverBGs = {
+  pochampally: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#1A3A6B"/><defs><pattern id="wb1" patternUnits="userSpaceOnUse" width="40" height="40"><polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="#C8A05A" stroke-width="1.2" opacity=".4"/><circle cx="20" cy="20" r="3" fill="#E8C060" opacity=".5"/></pattern></defs><rect width="300" height="170" fill="url(#wb1)"/><rect x="0" y="130" width="300" height="40" fill="#C8581A" opacity=".6"/></svg>`,
+  gadwal: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#6A1030"/><defs><pattern id="wb2" patternUnits="userSpaceOnUse" width="30" height="30"><circle cx="15" cy="15" r="6" fill="none" stroke="#D4A017" stroke-width="1" opacity=".5"/><path d="M7 7 Q15 2 23 7 Q28 15 23 23 Q15 28 7 23 Q2 15 7 7" fill="none" stroke="#D4A017" stroke-width=".7" opacity=".35"/></pattern></defs><rect width="300" height="170" fill="url(#wb2)"/><rect x="0" y="130" width="300" height="40" fill="#C9920A" opacity=".7"/></svg>`,
+  narayanpet: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#2A4A1A"/><defs><pattern id="wb3" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M12 4 L16 8 L16 14 L20 14 L20 22 L4 22 L4 14 L8 14 L8 8Z" fill="none" stroke="#90C060" stroke-width="1" opacity=".4" transform="scale(0.7) translate(2,0)"/></pattern></defs><rect width="300" height="170" fill="url(#wb3)"/><rect x="0" y="130" width="300" height="40" fill="#8B1A1A" opacity=".7"/></svg>`,
+  telia: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#EAD8B8"/><defs><pattern id="wb4" patternUnits="userSpaceOnUse" width="40" height="40"><rect x="8" y="8" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.2" opacity=".3"/><polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="#8B1A1A" stroke-width="1" opacity=".35"/></pattern></defs><rect width="300" height="170" fill="url(#wb4)"/></svg>`,
+  cooperative: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#3A2A0A"/><defs><pattern id="wb5" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M0 10 L10 0 L20 10 L30 0 L40 10" stroke="#C8A060" stroke-width="1.5" fill="none" opacity=".4"/><circle cx="10" cy="20" r="3" fill="#E8D070" opacity=".4"/><circle cx="30" cy="20" r="3" fill="#E8D070" opacity=".4"/></pattern></defs><rect width="300" height="170" fill="url(#wb5)"/></svg>`,
+  siricilla: `<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" width="300" height="170"><rect width="300" height="170" fill="#1A4A2A"/><defs><pattern id="wb6" patternUnits="userSpaceOnUse" width="30" height="30"><line x1="0" y1="15" x2="30" y2="15" stroke="#90E890" stroke-width="1" opacity=".35"/><line x1="15" y1="0" x2="15" y2="30" stroke="#90E890" stroke-width="1" opacity=".35"/><circle cx="15" cy="15" r="4" fill="none" stroke="#C8E8A0" stroke-width=".8" opacity=".4"/></pattern></defs><rect width="300" height="170" fill="url(#wb6)"/></svg>`,
+};
+
+/* ═══════════════════════════════════
+   PRODUCT DATA
+═══════════════════════════════════ */
+const PRODS = [
+  {id:1,name:'Pochampally Double Ikat Silk Saree – Indigo Diamond',weaver:'Lalitha Devi',loc:'Pochampally',price:3200,old:4500,r:4.9,rv:127,cat:'Sarees',type:'Silk',gi:true,nat:true,wed:true,tag:'Best Seller',svgKey:'pochampally_indigo',desc:'Pure silk, hand-woven double-ikat saree with natural indigo dye. Traditional geometric diamond motifs. 5.5 metres + 0.75m blouse piece. GI certified. Each piece takes 10–15 days to complete.'},
+  {id:2,name:'Gadwal Pure Silk Saree – Zari Pallu & Gold Border',weaver:'Savitri Devi',loc:'Gadwal',price:5800,old:7200,r:4.8,rv:89,cat:'Sarees',type:'Silk',gi:true,nat:false,wed:true,tag:'Bridal',svgKey:'gadwal_gold',desc:'Pure Gadwal silk with real gold zari border and Kupadam weave pallu. Cotton body, silk pallu — the classic Gadwal combination. GI tag 2010. Sacred weave of Telangana.'},
+  {id:3,name:'Narayanpet Cotton Saree – Temple Border Maroon',weaver:'Ramaiah Nayak',loc:'Narayanpet',price:1400,old:1800,r:4.7,rv:64,cat:'Sarees',type:'Cotton',gi:true,nat:true,wed:false,tag:'Lightweight',svgKey:'narayanpet_maroon',desc:'Handloom cotton saree with traditional temple border in deep maroon. Rudraksh and hamsa motifs on gold border. Cool, lightweight everyday wear. GI certified since 2015.'},
+  {id:4,name:'Telia Rumal Double Ikat – Traditional Geometric',weaver:'Venkat Rao',loc:'Puttapaka',price:2800,old:3400,r:5.0,rv:43,cat:'Sarees',type:'Silk',gi:true,nat:true,wed:false,tag:'Rare Craft',svgKey:'telia_rumal',desc:'Extremely rare Telia Rumal technique. Yarn treated in sheep dung and castor ash, dyed with natural red and black. Only handful of artisans worldwide still practice this. Museum-quality craft.'},
+  {id:5,name:'Pochampally Ikat Cotton Saree – Floral Chevron',weaver:'Annapurna Devi',loc:'Pochampally',price:1800,old:2200,r:4.6,rv:78,cat:'Sarees',type:'Cotton',gi:true,nat:true,wed:false,tag:'',svgKey:'pochampally_floral',desc:'Handloom cotton Pochampally ikat with floral and chevron motifs. Natural dyes. Comfortable everyday saree. From the cooperative that dressed Air India cabin crew.'},
+  {id:6,name:'Gadwal Silk Dupatta – Peacock Zari Motifs',weaver:'Jayalakshmi',loc:'Gadwal',price:2200,old:2800,r:4.8,rv:52,cat:'Dupatta',type:'Silk',gi:true,nat:false,wed:true,tag:'Festive',svgKey:'gadwal_dupatta',desc:'Gadwal silk dupatta with peacock motifs in real zari. Deep violet base. Perfect festive or bridal accessory. Pairs beautifully with cotton kurtas or lehengas.'},
+  {id:7,name:'Pochampally Sico Saree – Red Diamond Ikat',weaver:'Lalitha Devi',loc:'Pochampally',price:2600,old:3200,r:4.9,rv:94,cat:'Sarees',type:'Silk',gi:true,nat:true,wed:true,tag:'',svgKey:'sico_red',desc:'Sico (silk-cotton blend) double ikat saree. Vibrant red body with deep blue pallu. Diamond geometric patterns. Lighter than pure silk, richer than cotton. Perfect for festivals.'},
+  {id:8,name:'Narayanpet Handloom Cotton Shawl – Natural Dye',weaver:'Lakshmi Bai',loc:'Narayanpet',price:900,old:1200,r:4.5,rv:38,cat:'Shawls',type:'Cotton',gi:true,nat:true,wed:false,tag:'',svgKey:'narayanpet_shawl',desc:'Handwoven cotton shawl in natural amber-brown dye. Traditional Narayanpet geometric check pattern. Unisex. Extremely soft and warm. Naturally sourced dyes.'},
+];
+
+const WEAVERS = [
+  {name:'Lalitha Devi',loc:'Bhoodan Pochampally, Yadadri Bhuvanagiri',craft:'Pochampally Double Ikat',yr:28,pr:12,ord:342,rt:4.9,
+   quote:'The loom is my prayer. Every saree is my offering to the craft my mother taught me.',
+   story:'I learned weaving at age 12 at our family pit loom. My double Ikat takes 10–15 days — design on graph paper, threads hand-tied and dyed in natural indigo, woven with absolute precision. I am part of 10,000 weaving families in 80+ villages.',
+   bgKey:'pochampally',av:'L',col:'#C8581A'},
+  {name:'Savitri Devi',loc:'Gadwal, Jogulamba Gadwal District',craft:'Gadwal Silk – Zari & Kupadam',yr:35,pr:8,ord:218,rt:4.8,
+   quote:'Our loom has clothed goddesses and brides. That is not craft — that is dharma.',
+   story:'Gadwal silk is sacred. Our weavers create the Sesha Vastram for Lord Venkateswara at Tirupati\'s Brahmotsavam — a 41-day ritual. My sarees take 3 weeks with real gold zari. GI certified since 2010.',
+   bgKey:'gadwal',av:'S',col:'#7A3A9A'},
+  {name:'Ramaiah Nayak',loc:'Narayanpet, Mahabubnagar District',craft:'Narayanpet Cotton – Temple Border',yr:22,pr:15,ord:189,rt:4.7,
+   quote:'A Narayanpet saree keeps its wearer cool in summer and its weaver proud forever.',
+   story:'Narayanpet sarees are Telangana\'s everyday pride — lightweight, affordable, rich in tradition. The maroon-red border carries hamsa and rudraksh motifs my grandfather taught me. GI certified 2015.',
+   bgKey:'narayanpet',av:'R',col:'#1A6B5C'},
+  {name:'Venkat Rao',loc:'Puttapaka Village, Nalgonda District',craft:'Telia Rumal – Double Ikat',yr:40,pr:6,ord:97,rt:5.0,
+   quote:'The world calls it a handkerchief. I call it a masterpiece — 3 weeks and a lifetime of knowledge.',
+   story:'Telia Rumal is Telangana\'s rarest craft. Yarn dipped in sheep dung overnight, treated in castor ash water, dyed with natural red and black. The Nizams of Hyderabad first commissioned this design. Only a handful of us still practice it.',
+   bgKey:'telia',av:'V',col:'#0A5A7A'},
+  {name:'Annapurna Devi',loc:'Koyalgudam, Nalgonda District',craft:'Pochampally Ikat – Floral & Chevron',yr:18,pr:10,ord:156,rt:4.6,
+   quote:'When I saw my saree on an Air India flight attendant, I cried. Someone in the sky wore my dream.',
+   story:'I joined the Pochampally Handloom Co-operative Society in 2008 — founded 1955. Air India once dressed its cabin crew in sarees from our cooperative. I specialize in floral and chevron motifs blending cotton and sico.',
+   bgKey:'cooperative',av:'A',col:'#8A4A1A'},
+  {name:'Nalla Vijay',loc:'Siricilla, Rajanna Sircilla District',craft:'Featherweight Silk – World Record',yr:30,pr:4,ord:62,rt:5.0,
+   quote:'My father\'s saree fit in a matchbox. Mine fits through a needle. Tradition fits in the hands that practice it.',
+   story:'My father Parandhamulu wove a 5.48-metre saree that weighed just 60 grams — fit inside a matchbox. My latest silk saree passes through the eye of a large needle. We are custodians of a disappearing art.',
+   bgKey:'siricilla',av:'N',col:'#1A4A2A'},
+];
+
+/* ═══════════════════════════════════
+   CART STATE
+═══════════════════════════════════ */
+let cart = [];
+
+function addToCart(id, fromBuyNow=false) {
+  const p = PRODS.find(x=>x.id===id);
+  const existing = cart.find(x=>x.id===id);
+  if(existing) {
+    existing.qty++;
+  } else {
+    cart.push({...p, qty:1});
+  }
+  updateCartUI();
+  if(fromBuyNow) {
+    closeModal({target:document.getElementById('modal-overlay')});
+    closeModalDirect();
+    openCart();
+  } else {
+    showToast(`🛒 "${p.name.slice(0,30)}..." added to cart!`);
+    pulseCartBtn();
+  }
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x=>x.id!==id);
+  updateCartUI();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  // nav badge
+  const nb = document.getElementById('nav-cart-count');
+  nb.textContent = count;
+  nb.style.display = count>0 ? 'flex' : 'none';
+  // drawer count
+  document.getElementById('cd-count').textContent = count>0 ? `(${count} item${count>1?'s':''})` : '';
+  // drawer body
+  const body = document.getElementById('cd-body');
+  const foot = document.getElementById('cd-foot');
+  if(cart.length===0) {
+    body.innerHTML = `<div class="cd-empty"><div class="cd-empty-icon">🛒</div><div style="font-size:15px;font-weight:600;margin-bottom:6px">Your cart is empty</div><div style="font-size:13px;color:var(--i4)">Browse beautiful handlooms and add to cart</div><button onclick="closeCart();show('search')" style="margin-top:16px;padding:10px 24px;background:var(--s);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">Shop Now →</button></div>`;
+    foot.style.display='none';
+    return;
+  }
+  body.innerHTML = cart.map(item=>`
+    <div class="cd-item">
+      <div class="cd-img">${SVGs[item.svgKey]?`<svg viewBox="0 0 200 200" width="64" height="64">${SVGs[item.svgKey].replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>`:'🥻'}</div>
+      <div class="cd-info">
+        <div class="cd-name">${item.name}</div>
+        <div class="cd-weaver">👩 ${item.weaver} · ${item.loc}</div>
+        <div class="cd-price">₹${(item.price*item.qty).toLocaleString()}</div>
+        <div class="cd-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cd-remove" onclick="removeFromCart(${item.id})" title="Remove">✕</button>
+    </div>
+  `).join('');
+  document.getElementById('cd-total').textContent = '₹'+total.toLocaleString();
+  foot.style.display='block';
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('on');
+  document.getElementById('cart-drawer').classList.add('on');
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('on');
+  document.getElementById('cart-drawer').classList.remove('on');
+}
+
+function pulseCartBtn() {
+  const btn = document.querySelector('.cart-btn');
+  btn.style.transform='scale(1.15)';
+  setTimeout(()=>btn.style.transform='',200);
+}
+
+/* ═══════════════════════════════════
+   PRODUCT DETAIL MODAL
+═══════════════════════════════════ */
+function openModal(id) {
+  const p = PRODS.find(x=>x.id===id);
+  const tags = [p.type, p.gi?'GI Tagged':null, p.nat?'Natural Dye':null, p.wed?'Wedding':null].filter(Boolean);
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-img">${getSVGEl(p.svgKey, 420, 420)}</div>
+    <div class="modal-info">
+      <div>${p.gi?`<span style="background:var(--gl);color:var(--g);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-right:6px">🏅 GI Tagged</span>`:''}<span style="background:var(--sl);color:var(--sd);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">${p.type}</span></div>
+      <div class="modal-name">${p.name}</div>
+      <div class="modal-weaver">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--sl);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">👩</div>
+        <div><div style="font-size:13px;font-weight:600">${p.weaver}</div><div style="font-size:11px;color:var(--i3)">📍 ${p.loc} · ⭐${p.r} (${p.rv} reviews)</div></div>
+      </div>
+      <div><span class="modal-price">₹${p.price.toLocaleString()}</span><span class="modal-price-old">₹${p.old.toLocaleString()}</span> <span style="background:var(--tl);color:var(--t);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px">${Math.round((1-p.price/p.old)*100)}% off</span></div>
+      <div class="modal-desc">${p.desc}</div>
+      <div class="modal-tags">${tags.map(t=>`<span class="modal-tag">${t}</span>`).join('')}</div>
+      <div style="background:var(--tl);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--t);font-weight:500">🚚 Free delivery · 5–7 days · Delhivery / Shiprocket</div>
+      <div class="modal-actions">
+        <button class="btn-modal-cart" onclick="addToCart(${p.id}); closeModalDirect()">🛒 Add to Cart</button>
+        <button class="btn-modal-buy" onclick="addToCart(${p.id},true)">Buy Now →</button>
+      </div>
+    </div>`;
+  document.getElementById('modal-overlay').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e) {
+  if(e.target===document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('on');
+  document.body.style.overflow='';
+}
+function closeCheckout(e) {
+  if(e.target===document.getElementById('checkout-overlay')) document.getElementById('checkout-overlay').classList.remove('on');
+}
+
+/* ═══════════════════════════════════
+   CHECKOUT
+═══════════════════════════════════ */
+function openCheckout() {
+  closeCart();
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('checkout-summary').innerHTML = `<b>${count} item${count>1?'s':''}</b> from ${[...new Set(cart.map(x=>x.weaver))].join(', ')}<br><span style="font-size:16px;font-weight:700;color:var(--s)">Total: ₹${total.toLocaleString()}</span>`;
+  document.getElementById('checkout-overlay').classList.add('on');
+}
+function selPay(el) {
+  document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+}
+function placeOrder() {
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('checkout-overlay').classList.remove('on');
+  cart = [];
+  updateCartUI();
+  showToast(`🎉 Order placed! ${count} item${count>1?'s':''} · ₹${total.toLocaleString()} · Delivery in 5–7 days`);
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 3000);
+}
+function toast(msg){showToast(msg);}
+
+/* ═══════════════════════════════════
+   SVG HELPERS
+═══════════════════════════════════ */
+function getSVGEl(key, w=200, h=200) {
+  return SVGs[key] ? SVGs[key].replace('width="200"','width="'+w+'"').replace('height="200"','height="'+h+'"').replace('viewBox="0 0 200 200"','viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"').replace(/id="([a-z0-9]+)"/g,(m,id)=>`id="${id}_${Math.random().toString(36).slice(2,6)}"`) : `<div style="font-size:72px;text-align:center;line-height:${h}px">🥻</div>`;
+}
+
+function getSmallSVG(key) {
+  // Return clean inline SVG for product cards
+  const svg = SVGs[key];
+  if(!svg) return '<div style="font-size:72px;text-align:center;padding:56px 0">🥻</div>';
+  // unique IDs to avoid conflicts
+  const uid = Math.random().toString(36).slice(2,6);
+  return svg.replace(/id="([^"]+)"/g,`id="$1_${uid}"`).replace(/url\(#([^)]+)\)/g,`url(#$1_${uid})`).replace('width="200"','width="100%"').replace('height="200"','style="width:100%;height:200px;display:block"');
+}
+
+/* ═══════════════════════════════════
+   RENDER FUNCTIONS
+═══════════════════════════════════ */
+function mkpc(p) {
+  return `<div class="pc">
+    <div class="pi" onclick="openModal(${p.id})">
+      ${getSmallSVG(p.svgKey)}
+      ${p.tag?`<div class="pb1">${p.tag}</div>`:''}
+      ${p.gi?`<div class="pb2">🏅 GI</div>`:''}
+    </div>
+    <div class="pbd">
+      <div class="pn" onclick="openModal(${p.id})">${p.name}</div>
+      <div class="pw">👩 ${p.weaver} · 📍 ${p.loc}</div>
+      <div class="stars">${'★'.repeat(Math.floor(p.r))}${'☆'.repeat(5-Math.floor(p.r))} <span style="color:var(--i4);font-size:11px">(${p.rv})</span></div>
+      <div class="prow"><span class="pp">₹${p.price.toLocaleString()}</span><span class="ppo">₹${p.old.toLocaleString()}</span></div>
+      <div class="pact">
+        <button class="bc" onclick="addToCart(${p.id})">🛒 Add to Cart</button>
+        <button class="bb" onclick="openModal(${p.id})">Buy Now →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function mksc(w) {
+  const bg = WeaverBGs[w.bgKey]||WeaverBGs.pochampally;
+  const uid = Math.random().toString(36).slice(2,6);
+  const bgFixed = bg.replace(/id="([^"]+)"/g,`id="$1_${uid}"`).replace(/url\(#([^)]+)\)/g,`url(#$1_${uid})`).replace('width="300"','width="100%"').replace('height="170"','style="width:100%;height:170px;display:block;position:absolute;top:0;left:0"');
+  return `<div class="sc2">
+    <div class="sh2" style="position:relative">
+      ${bgFixed}
+      <div class="sho"></div>
+      <div class="shc">
+        <div class="sav" style="background:${w.col}">${w.av}</div>
+        <div class="sname">${w.name}</div>
+        <div class="sloc">📍 ${w.loc}</div>
+      </div>
+    </div>
+    <div class="sbody">
+      <div class="scb">🪡 ${w.craft}</div>
+      <div class="sq">"${w.quote}"</div>
+      <div class="sdesc">${w.story.slice(0,200)}...</div>
+      <div class="sstats">
+        <div><div class="ssv">${w.yr}yr</div><div class="ssl">Experience</div></div>
+        <div><div class="ssv">${w.pr}</div><div class="ssl">Products</div></div>
+        <div><div class="ssv">${w.rt}⭐</div><div class="ssl">Rating</div></div>
+        <div><div class="ssv">${w.ord}</div><div class="ssl">Orders</div></div>
+      </div>
+    </div>
+    <div class="sfoot">
+      <span style="font-size:12px;color:var(--i3)">${w.pr} products listed</span>
+      <button class="svs" onclick="show('search')">Shop their work →</button>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+function init() {
+  document.getElementById('hp').innerHTML = PRODS.slice(0,4).map(mkpc).join('');
+  document.getElementById('hs').innerHTML = WEAVERS.slice(0,3).map(mksc).join('');
+  document.getElementById('as').innerHTML = WEAVERS.map(mksc).join('');
+  document.getElementById('sr').innerHTML = PRODS.map(mkpc).join('');
+  document.getElementById('wlp').innerHTML = PRODS.slice(1,5).map(mkpc).join('');
+
+  // Hero cards
+  document.getElementById('hero-cards').innerHTML = PRODS.slice(0,3).map(p=>`
+    <div class="hcard" onclick="openModal(${p.id})">
+      <div class="hci">${getSmallSVG(p.svgKey).replace('width="100%"','width="56"').replace('style="width:100%;height:200px;display:block"','style="width:56px;height:56px;border-radius:10px"')}</div>
+      <div class="f1"><div class="hct">${p.name.split('–')[0].trim()}</div><div class="hcs">${p.weaver} · ${p.loc} ⭐${p.r}</div></div>
+      <div class="hcp">₹${p.price.toLocaleString()}</div>
+    </div>`).join('');
+
+  // Weaver product list images
+  ['wpli1','wpli2','wpli3','wpli4'].forEach((id,i)=>{
+    const svgKeys=['pochampally_indigo','pochampally_floral','telia_rumal','gadwal_dupatta'];
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=getSmallSVG(svgKeys[i]).replace('style="width:100%;height:200px;display:block"','style="width:48px;height:48px;border-radius:8px"');
+  });
+
+  // Upload preview
+  ['upl1','upl2'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=getSmallSVG(['pochampally_indigo','pochampally_floral'][i]).replace('style="width:100%;height:200px;display:block"','style="width:72px;height:72px;border-radius:8px"');
+  });
+
+  updateCartUI();
+  // Apply language on init
+  applyLang();
+}
+
+/* ═══════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════ */
+function show(name) {
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById('scr-'+name).classList.add('on');
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  const m={home:0,search:1,stories:2,buyer:3,weaver:4};
+  if(m[name]!==undefined) document.querySelectorAll('.nt')[m[name]].classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function sp(role, panel, el) {
+  document.querySelectorAll('#scr-'+role+' .panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById(role+'-'+panel).classList.add('on');
+  document.querySelectorAll('#scr-'+role+' .dni').forEach(i=>i.classList.remove('on'));
+  if(el) el.classList.add('on');
+}
+
+/* ═══════════════════════════════════
+   SEARCH
+═══════════════════════════════════ */
+let AF = new Set();
+
+function tf(el, tag) {
+  el.classList.toggle('on');
+  AF.has(tag) ? AF.delete(tag) : AF.add(tag);
+  fp();
+}
+
+function qs(q, el) {
+  document.getElementById('sinp').value = q;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  if(el) el.classList.add('on');
+  fp();
+}
+
+function fp() {
+  const q = (document.getElementById('sinp').value||'').toLowerCase();
+  const cat = document.getElementById('fcat').value;
+  const loc = document.getElementById('floc').value;
+  const pri = document.getElementById('fpri').value;
+  let res = PRODS.filter(p=>{
+    const txt = (p.name+' '+p.weaver+' '+p.loc+' '+p.type+' '+p.desc).toLowerCase();
+    if(q && !txt.includes(q)) return false;
+    if(cat && p.cat!==cat) return false;
+    if(loc && p.loc!==loc) return false;
+    if(pri) {
+      const [mn,mx] = pri.split('-').map(Number);
+      if(pri==='10000+' && p.price<10000) return false;
+      else if(pri!=='10000+' && (p.price<mn||p.price>mx)) return false;
+    }
+    if(AF.has('silk') && p.type!=='Silk') return false;
+    if(AF.has('cotton') && p.type!=='Cotton') return false;
+    if(AF.has('gi') && !p.gi) return false;
+    if(AF.has('natural') && !p.nat) return false;
+    if(AF.has('wedding') && !p.wed) return false;
+    return true;
+  });
+  const srt = document.getElementById('fsrt').value;
+  if(srt.includes('Low')) res.sort((a,b)=>a.price-b.price);
+  else if(srt.includes('High')) res.sort((a,b)=>b.price-a.price);
+  else if(srt.includes('Rated')) res.sort((a,b)=>b.r-a.r);
+  document.getElementById('sr').innerHTML = res.length
+    ? res.map(mkpc).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--i3)"><div style="font-size:48px;margin-bottom:12px">🔍</div><div style="font-size:16px;font-weight:600;margin-bottom:6px">No products found</div><div style="font-size:13px">Try different search or remove filters</div></div>`;
+  document.getElementById('rc').innerHTML = `<b>${res.length}</b> product${res.length!==1?'s':''} found`;
+}
+
+// Start
+init();
+
+/* ═══════════════════════════════════
+   DELIVERY TRACKING DATA & LOGIC
+═══════════════════════════════════ */
+const ORDERS_TRACK = [
+  {
+    id:'WC204857', awb:'DL4829403', courier:'Delhivery', courierLogo:'🟡',
+    product:'Pochampally Double Ikat Silk Saree', weaver:'Lalitha Devi',
+    origin:'Pochampally, Telangana', dest:'Bandra West, Mumbai',
+    price:'₹3,200', eta:'Apr 16, 2026', weight:'620g', dims:'35×25×8 cm',
+    svgKey:'pochampally_indigo',
+    statusIdx:4, // 0=placed,1=accepted,2=woven,3=picked,4=transit,5=out,6=delivered
+    mapProgress:0.62, // 0 to 1 along route
+    truckX:263, truckY:57,
+    steps:[
+      {title:'Order Placed',meta:'Apr 10, 10:30 AM · Payment ₹3,200 via UPI (GPay)',done:true,active:false,icon:'🛒'},
+      {title:'Accepted by Weaver',meta:'Apr 10, 2:00 PM · Lalitha Devi confirmed your order',done:true,active:false,icon:'👩'},
+      {title:'Weaving Complete & Quality Check',meta:'Apr 11, 5:00 PM · GI certified · 15-day double-ikat process done',done:true,active:false,icon:'🥻'},
+      {title:'Picked Up by Delhivery',meta:'Apr 12, 9:00 AM · AWB: DL4829403 · Pochampally Pickup Hub',done:true,active:false,icon:'📦'},
+      {title:'In Transit · Hyderabad Hub',meta:'Apr 12, 6:30 PM · Package scanned at Hyderabad sorting facility',done:true,active:false,icon:'🏭'},
+      {title:'In Transit · Nagpur Hub',meta:'Apr 13, 11:45 PM · En route to Mumbai via Nagpur corridor',done:false,active:true,icon:'🚚',current:true},
+      {title:'In Transit · Pune Hub',meta:'Expected Apr 14 · Final leg before Mumbai',done:false,active:false,icon:'🚚'},
+      {title:'Out for Delivery',meta:'Expected Apr 16 · Local delivery partner assigned',done:false,active:false,icon:'🛵'},
+      {title:'Delivered',meta:'Expected Apr 16 by 8:00 PM',done:false,active:false,icon:'✅'},
+    ]
+  },
+  {
+    id:'WC198234', awb:'SR7724831', courier:'Shiprocket', courierLogo:'🟠',
+    product:'Telia Rumal Double Ikat – Geometric', weaver:'Venkat Rao',
+    origin:'Puttapaka, Nalgonda', dest:'Bandra West, Mumbai',
+    price:'₹2,800', eta:'Apr 22, 2026', weight:'380g', dims:'28×20×5 cm',
+    svgKey:'telia_rumal',
+    statusIdx:1,
+    mapProgress:0.08,
+    truckX:115, truckY:97,
+    steps:[
+      {title:'Order Placed',meta:'Apr 12, 3:15 PM · Payment ₹2,800 via UPI (PhonePe)',done:true,active:false,icon:'🛒'},
+      {title:'Accepted by Weaver',meta:'Apr 12, 6:00 PM · Venkat Rao confirmed',done:false,active:true,icon:'👩',current:true},
+      {title:'Weaving in Progress',meta:'Estimated 3 weeks · Telia Rumal requires sheep-dung yarn treatment',done:false,active:false,icon:'🪡'},
+      {title:'Quality Check & Packing',meta:'Pending',done:false,active:false,icon:'🥻'},
+      {title:'Picked Up by Courier',meta:'Pending',done:false,active:false,icon:'📦'},
+      {title:'In Transit',meta:'Pending',done:false,active:false,icon:'🚚'},
+      {title:'Out for Delivery',meta:'Pending',done:false,active:false,icon:'🛵'},
+      {title:'Delivered',meta:'Expected Apr 22',done:false,active:false,icon:'✅'},
+    ]
+  },
+  {
+    id:'WC183920', awb:'DEL992017', courier:'Delhivery Express', courierLogo:'🟡',
+    product:'Gadwal Pure Silk – Zari Pallu', weaver:'Savitri Devi',
+    origin:'Gadwal, Jogulamba', dest:'Bandra West, Mumbai',
+    price:'₹5,800', eta:'Delivered', weight:'750g', dims:'40×28×10 cm',
+    svgKey:'gadwal_gold',
+    statusIdx:8,
+    mapProgress:1.0,
+    truckX:460, truckY:80,
+    steps:[
+      {title:'Order Placed',meta:'Mar 28, 11:00 AM · Payment ₹5,800 via Card',done:true,active:false,icon:'🛒'},
+      {title:'Accepted by Weaver',meta:'Mar 28, 2:30 PM · Savitri Devi confirmed',done:true,active:false,icon:'👩'},
+      {title:'Weaving Complete',meta:'Apr 1, 4:00 PM · 3-week Gadwal silk with real gold zari',done:true,active:false,icon:'🥻'},
+      {title:'Picked Up by Delhivery Express',meta:'Apr 2, 8:30 AM · AWB: DEL992017',done:true,active:false,icon:'📦'},
+      {title:'In Transit · Hyderabad Hub',meta:'Apr 2, 7:00 PM',done:true,active:false,icon:'🏭'},
+      {title:'In Transit · Pune Hub',meta:'Apr 4, 2:00 AM',done:true,active:false,icon:'🚚'},
+      {title:'Out for Delivery · Mumbai',meta:'Apr 5, 8:00 AM · Delivery partner: Raju (📞 +91 98XXX)',done:true,active:false,icon:'🛵'},
+      {title:'Delivery Attempted',meta:'Apr 5, 11:30 AM · Customer not available · Re-attempted',done:true,active:false,icon:'🔔'},
+      {title:'Delivered ✓',meta:'Apr 5, 4:15 PM · Signed by Priya Sharma · OTP verified',done:true,active:false,icon:'✅',current:true},
+    ]
+  },
+];
+
+let currentOrderIdx = 0;
+let stepsExpanded = true;
+let notifOn = true;
+let truckAnimFrame;
+
+function switchOrder(idx, el) {
+  currentOrderIdx = idx;
+  document.querySelectorAll('.otab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  renderTracking(idx);
+}
+
+function renderTracking(idx) {
+  const o = ORDERS_TRACK[idx];
+
+  // Header
+  document.getElementById('trk-prod-img').innerHTML = `<svg viewBox="0 0 200 200" width="52" height="52">${SVGs[o.svgKey].replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>`;
+  document.getElementById('trk-name').textContent = o.product;
+  document.getElementById('trk-meta').innerHTML = `👩 ${o.weaver} · 📍 ${o.origin} → ${o.dest}`;
+  document.getElementById('trk-price').textContent = o.price;
+
+  const statusLabels = ['Order Placed','Weaving','Packed','In Transit','In Transit','In Transit','Out for Delivery','Delivered'];
+  const statusColors = ['bo','bo','bgo','bgo','bgo','bgo','bo','bg'];
+  const sIdx = Math.min(o.statusIdx, statusLabels.length-1);
+  const isDelivered = o.statusIdx >= 8;
+  document.getElementById('trk-badge').innerHTML = isDelivered
+    ? `<span class="badge bg">✅ Delivered</span>`
+    : `<span class="badge ${statusColors[sIdx]}">${statusLabels[sIdx]}</span>`;
+
+  // Progress bar
+  const pct = isDelivered ? 100 : Math.round(o.mapProgress * 100);
+  document.getElementById('trk-progress-bar').style.width = pct+'%';
+  document.getElementById('trk-progress-pct').textContent = isDelivered ? '100% · Delivered!' : pct+'% complete';
+
+  // Map animation
+  animateTruck(o);
+
+  // Courier info pills
+  document.getElementById('trk-courier-row').innerHTML = `
+    <div class="trk-info-pill"><div class="trk-info-val">${o.courierLogo} ${o.courier}</div><div class="trk-info-lbl">Courier Partner</div></div>
+    <div class="trk-info-pill"><div class="trk-info-val">${o.awb}</div><div class="trk-info-lbl">AWB Number</div></div>
+    <div class="trk-info-pill"><div class="trk-info-val">${isDelivered ? '✅ Delivered' : o.eta}</div><div class="trk-info-lbl">${isDelivered ? 'Status' : 'Expected Delivery'}</div></div>`;
+
+  // Steps timeline
+  renderSteps(o);
+
+  // Courier detail card
+  document.getElementById('trk-courier-detail').innerHTML = `
+    <div class="cbt">📦 Shipment Details</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><div style="font-size:11px;color:var(--i4)">Weight</div><div style="font-size:13px;font-weight:600;margin-top:3px">${o.weight}</div></div>
+      <div><div style="font-size:11px;color:var(--i4)">Dimensions</div><div style="font-size:13px;font-weight:600;margin-top:3px">${o.dims}</div></div>
+      <div><div style="font-size:11px;color:var(--i4)">Origin Pincode</div><div style="font-size:13px;font-weight:600;margin-top:3px">508316</div></div>
+      <div><div style="font-size:11px;color:var(--i4)">Destination Pin</div><div style="font-size:13px;font-weight:600;margin-top:3px">400050</div></div>
+      <div><div style="font-size:11px;color:var(--i4)">Service Type</div><div style="font-size:13px;font-weight:600;margin-top:3px">Surface Express</div></div>
+      <div><div style="font-size:11px;color:var(--i4)">Fragile Handling</div><div style="font-size:13px;font-weight:600;margin-top:3px;color:var(--t)">✓ Active</div></div>
+    </div>
+    ${isDelivered ? '' : `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);display:flex;gap:8px">
+      <button onclick="toast('📞 Calling Delhivery support...')" style="flex:1;padding:9px;border-radius:8px;border:1.5px solid var(--bd);background:var(--ww);font-size:12px;font-weight:600;cursor:pointer;color:var(--i2)">📞 Call Courier</button>
+      <button onclick="toast('📋 Issue reported! We will resolve within 24 hrs.')" style="flex:1;padding:9px;border-radius:8px;border:1.5px solid var(--s);background:var(--sl);font-size:12px;font-weight:600;cursor:pointer;color:var(--sd)">⚠️ Report Issue</button>
+      <button onclick="toast('📲 Tracking link copied!')" style="flex:1;padding:9px;border-radius:8px;border:none;background:var(--s);color:#fff;font-size:12px;font-weight:600;cursor:pointer">🔗 Share</button>
+    </div>`}`;
+}
+
+function renderSteps(o) {
+  const html = o.steps.map((s, i) => {
+    const isLast = i === o.steps.length - 1;
+    const dotClass = s.done ? 'td d' : s.active ? 'td n' : 'td';
+    const lineClass = s.done ? 'tl done' : 'tl';
+    const titleStyle = s.done ? '' : s.active ? 'color:var(--s)' : 'color:var(--i4)';
+    const metaStyle = s.active ? 'color:var(--s);font-weight:600' : '';
+    const now = s.current ? `<span style="background:var(--s);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle">NOW</span>` : '';
+    return `<div class="ts">
+      <div class="${dotClass}"></div>
+      ${isLast ? '' : `<div class="${lineClass}"></div>`}
+      <div style="flex:1;padding-bottom:4px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:15px">${s.icon}</span>
+          <span class="tti" style="${titleStyle}">${s.title}</span>${now}
+        </div>
+        <div class="ttm" style="${metaStyle}">${s.meta}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('trk-steps').innerHTML = html;
+  document.getElementById('trk-steps').style.display = stepsExpanded ? 'flex' : 'none';
+  document.getElementById('trk-steps').style.flexDirection = 'column';
+}
+
+function animateTruck(o) {
+  cancelAnimationFrame(truckAnimFrame);
+  const truck = document.getElementById('truck-icon');
+  const etaText = document.getElementById('eta-text');
+  if(!truck) return;
+
+  // Place truck on route using quadratic bezier
+  const t = Math.min(o.mapProgress, 1);
+  // Bezier: P0=(100,100), P1=(200,40), P2=(460,80)
+  const bx = (1-t)*(1-t)*100 + 2*(1-t)*t*200 + t*t*460;
+  const by = (1-t)*(1-t)*100 + 2*(1-t)*t*40 + t*t*80;
+  truck.setAttribute('transform', `translate(${bx},${by})`);
+  if(etaText) etaText.textContent = o.statusIdx >= 8 ? 'Delivered ✓' : `ETA: ${o.eta.replace(', 2026','')}`;
+
+  // Animate truck pulsing if in transit
+  if(o.statusIdx >= 3 && o.statusIdx < 8) {
+    truck.style.animation = 'truckMove 2s infinite';
+    let frame = 0;
+    const pulse = () => {
+      frame++;
+      const wobble = Math.sin(frame*0.05)*1.5;
+      const bxw = bx + wobble;
+      truck.setAttribute('transform', `translate(${bxw},${by})`);
+      truckAnimFrame = requestAnimationFrame(pulse);
+    };
+    truckAnimFrame = requestAnimationFrame(pulse);
+  }
+}
+
+function toggleAllSteps() {
+  stepsExpanded = !stepsExpanded;
+  const el = document.getElementById('trk-steps');
+  const btn = document.getElementById('expand-btn');
+  el.style.display = stepsExpanded ? 'flex' : 'none';
+  if(stepsExpanded) el.style.flexDirection = 'column';
+  btn.textContent = stepsExpanded ? 'Collapse ▲' : 'Expand ▼';
+}
+
+function searchAWB() {
+  const val = (document.getElementById('awb-input').value||'').trim().toUpperCase();
+  const found = ORDERS_TRACK.findIndex(o=>o.awb.toUpperCase()===val || o.id===val.replace('WC','WC'));
+  if(found >= 0) {
+    currentOrderIdx = found;
+    document.querySelectorAll('.otab').forEach((t,i)=>{
+      t.classList.toggle('on', i===found);
+    });
+    renderTracking(found);
+    showToast(`✅ Found order #${ORDERS_TRACK[found].id} — ${ORDERS_TRACK[found].product.slice(0,30)}...`);
+  } else {
+    showToast('❌ AWB not found. Try: DL4829403, SR7724831, or DEL992017');
+  }
+}
+
+function toggleNotif() {
+  notifOn = !notifOn;
+  const tog = document.getElementById('notif-toggle');
+  const knob = document.getElementById('notif-knob');
+  tog.style.background = notifOn ? 'var(--s)' : 'var(--bd2)';
+  knob.style.left = notifOn ? '23px' : '3px';
+  showToast(notifOn ? '🔔 Notifications enabled!' : '🔕 Notifications turned off');
+}
+
+/* ═══════════════════════════════════
+   WEAVER NAVIGATION (dedicated)
+═══════════════════════════════════ */
+function weaverNav(panel, el) {
+  document.querySelectorAll('#scr-weaver .panel').forEach(p => p.classList.remove('on'));
+  const target = document.getElementById('weaver-' + panel);
+  if (target) target.classList.add('on');
+  document.querySelectorAll('#scr-weaver .dni').forEach(i => i.classList.remove('on'));
+  if (el) el.classList.add('on');
+  if (panel === 'wchat') setTimeout(() => initWeaverChat(), 30);
+  if (panel === 'wnotif') renderWeaverNotifs();
+}
+
+/* ═══════════════════════════════════
+   WEAVER CHAT DATA & LOGIC
+═══════════════════════════════════ */
+const WCONVS = [
+  {
+    buyer: 'Priya Sharma', initial: 'P',
+    avatarBg: 'linear-gradient(135deg,#E8D0F0,#C8A0E0)',
+    order: '#WC204857 · Pochampally Ikat Silk Saree',
+    status: '● Online', statusColor: 'var(--t)',
+    quickReplies: ['Will be ready tomorrow 🙏', 'Using natural indigo dye', 'Photos sent!', 'Dispatch today 📦'],
+    messages: [
+      {from:'buyer', text:'Namaste Lalitha ji! I ordered the indigo Pochampally saree. How long will it take?', time:'Apr 11, 3:00 PM'},
+      {from:'weaver', text:'Namaste ji! 🙏 Your double-ikat saree will take 10–12 days. I have already mapped the diamond pattern on graph paper today.', time:'Apr 11, 3:10 PM'},
+      {from:'buyer', text:'Wonderful! Can you use natural indigo dye for the body?', time:'Apr 11, 3:22 PM'},
+      {from:'weaver', text:'Yes ji! Deep natural indigo for body with red geometric border — traditional Pochampally style. Natural dye gives richer color! 🥻', time:'Apr 11, 3:30 PM'},
+      {from:'buyer', text:'Perfect! Thank you so much 😊', time:'Apr 11, 3:48 PM'},
+      {from:'status', text:'Weaving started 🪡', time:'Apr 11, 5:00 PM'},
+      {from:'weaver', text:'Your saree is packed and given to Delhivery! It will reach you in 4–5 days. Wishing you happiness wearing it 🥻✨', time:'Apr 12, 9:15 AM'},
+    ]
+  },
+  {
+    buyer: 'Ananya Rao', initial: 'A',
+    avatarBg: 'linear-gradient(135deg,#D0E8F0,#A0C8E0)',
+    order: '#WC204912 · Ikat Cotton Dupatta',
+    status: '● Online', statusColor: 'var(--t)',
+    quickReplies: ['Natural dye available ✅', 'Yellow-green ready 🌿', 'Send me your color reference', 'Will add fringe as requested'],
+    messages: [
+      {from:'buyer', text:'Hi Lalitha ji! I ordered the Ikat cotton dupatta. Can you do it in yellow-green natural dye?', time:'Apr 13, 11:00 AM'},
+      {from:'buyer', text:'Also, can you add a small fringe border on both ends?', time:'Apr 13, 11:03 AM'},
+    ]
+  },
+  {
+    buyer: 'Meena Krishnan', initial: 'M',
+    avatarBg: 'linear-gradient(135deg,#D0F0E0,#A0E0C0)',
+    order: '#WC198234 · Double Ikat Sico Fabric',
+    status: '● Away', statusColor: 'var(--i4)',
+    quickReplies: ['Teal available in cotton only', 'Silk sico in teal — 2 weeks', 'Sending fabric swatches 📷', 'Can customize color 🎨'],
+    messages: [
+      {from:'buyer', text:'Namaste! Is the double ikat sico fabric available in teal color?', time:'Apr 10, 2:30 PM'},
+      {from:'buyer', text:'I need about 4 metres for a kurta set.', time:'Apr 10, 2:32 PM'},
+    ]
+  }
+];
+
+let activeConvIdx = 0;
+
+function initWeaverChat() {
+  renderWConvList();
+  renderWMessages(activeConvIdx);
+  renderQuickReplies(activeConvIdx);
+}
+
+function renderWConvList() {
+  document.querySelectorAll('.wconv-item').forEach((item, i) => {
+    item.classList.toggle('on', i === activeConvIdx);
+  });
+}
+
+function openWConv(idx, el) {
+  activeConvIdx = idx;
+  document.querySelectorAll('.wconv-item').forEach(i => i.classList.remove('on'));
+  if (el) el.classList.add('on');
+  // Clear unread badge on clicked conv
+  const badge = el ? el.querySelector('span[style*="border-radius:50%"]') : null;
+  if (badge) badge.remove();
+  renderWMessages(idx);
+  renderQuickReplies(idx);
+  // Update header
+  const c = WCONVS[idx];
+  document.getElementById('wchat-buyer-name').textContent = c.buyer;
+  document.getElementById('wchat-order-ref').textContent = 'Order ' + c.order;
+  document.getElementById('wchat-avatar').textContent = c.initial;
+  document.getElementById('wchat-avatar').style.background = c.avatarBg;
+  document.getElementById('wchat-status').textContent = c.status;
+  document.getElementById('wchat-status').style.color = c.statusColor;
+  // update badge count
+  const unreadCnt = document.querySelectorAll('.wconv-item span[style*="border-radius:50%"]').length;
+  const dot = document.getElementById('wchat-dot');
+  if (dot) { dot.textContent = unreadCnt; dot.style.display = unreadCnt > 0 ? 'inline-flex' : 'none'; }
+}
+
+function renderWMessages(idx) {
+  const c = WCONVS[idx];
+  const area = document.getElementById('wchat-messages');
+  area.innerHTML = c.messages.map(m => {
+    if (m.from === 'status') {
+      return `<div class="wmsg wmsg-status">${m.text}<div class="wmsg-time" style="text-align:center;color:var(--t)">${m.time}</div></div>`;
+    }
+    const cls = m.from === 'weaver' ? 'wmsg-weaver' : 'wmsg-buyer';
+    return `<div class="wmsg ${cls}">${m.text}<div class="wmsg-time">${m.time}</div></div>`;
+  }).join('');
+  // scroll to bottom
+  setTimeout(() => area.scrollTop = area.scrollHeight, 30);
+}
+
+function renderQuickReplies(idx) {
+  const qr = document.getElementById('wchat-quickreplies');
+  const replies = WCONVS[idx].quickReplies;
+  qr.innerHTML = '<span style="font-size:11px;color:var(--i3);align-self:center;flex-shrink:0;margin-right:2px">Quick:</span>' +
+    replies.map(r => `<button onclick="useQuickReply('${r.replace(/'/g,"\\'")}') " style="padding:5px 11px;border-radius:14px;border:1px solid var(--bd);background:var(--ww);font-size:11px;cursor:pointer;color:var(--i2);transition:all .15s;white-space:nowrap" onmouseover="this.style.borderColor='var(--s)';this.style.color='var(--s)'" onmouseout="this.style.borderColor='var(--bd)';this.style.color='var(--i2)'">${r}</button>`).join('');
+}
+
+function useQuickReply(text) {
+  const inp = document.getElementById('wchat-input');
+  inp.value = text;
+  inp.focus();
+  inp.style.height = 'auto';
+  inp.style.height = Math.min(inp.scrollHeight, 100) + 'px';
+}
+
+function sendWeaverMsg() {
+  const inp = document.getElementById('wchat-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  const now = new Date();
+  const time = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', hour12:true});
+  WCONVS[activeConvIdx].messages.push({ from: 'weaver', text, time: 'Just now' });
+  renderWMessages(activeConvIdx);
+  inp.value = '';
+  inp.style.height = 'auto';
+  document.getElementById('wemoji-picker').style.display = 'none';
+  showToast('✅ Message sent to ' + WCONVS[activeConvIdx].buyer);
+}
+
+function weaverUpdateStatus(statusText) {
+  WCONVS[activeConvIdx].messages.push({ from: 'status', text: statusText, time: 'Just now' });
+  renderWMessages(activeConvIdx);
+  showToast('📦 Order status updated: ' + statusText);
+}
+
+function toggleWEmoji() {
+  const ep = document.getElementById('wemoji-picker');
+  const isHidden = ep.style.display === 'none' || !ep.style.display;
+  ep.style.display = isHidden ? 'flex' : 'none';
+  if (isHidden) {
+    // Make emoji clickable
+    ep.querySelectorAll('*').forEach(() => {});
+    ep.onclick = (e) => {
+      const char = e.target.textContent.trim();
+      if (char.length <= 2) {
+        const inp = document.getElementById('wchat-input');
+        inp.value += char;
+        inp.focus();
+      }
+    };
+  }
+}
+
+/* ═══════════════════════════════════
+   WEAVER NOTIFICATIONS
+═══════════════════════════════════ */
+const WNOTIFS = [
+  {id:1, icon:'📦', bg:'var(--sl)', title:'New order received!', body:'Priya Sharma (Mumbai) ordered Pochampally Double Ikat Silk – ₹3,200. Accept or reject within 24 hrs.', time:'2 hrs ago', unread:true, action:'orders'},
+  {id:2, icon:'💬', bg:'var(--tl)', title:'New message from Ananya Rao', body:'"Can you do the dupatta in yellow-green natural dye? Also add fringe border?"', time:'3 hrs ago', unread:true, action:'wchat'},
+  {id:3, icon:'💬', bg:'var(--tl)', title:'New message from Meena Krishnan', body:'"Is the sico fabric available in teal? I need 4 metres for a kurta set."', time:'5 hrs ago', unread:true, action:'wchat'},
+  {id:4, icon:'💰', bg:'var(--gl)', title:'Payout processed! ₹6,720', body:'Payment for 6 orders has been transferred to your bank account *4291. T+7 settlement.', time:'Yesterday', unread:true, action:'earnings'},
+  {id:5, icon:'⭐', bg:'var(--gl)', title:'New 5-star review!', body:'Priya Sharma gave 5 stars: "Absolutely stunning saree! The natural indigo color is rich and deep. Worth every rupee."', time:'Yesterday', unread:false, action:'products'},
+  {id:6, icon:'🚚', bg:'var(--sl)', title:'Courier pickup scheduled', body:'Delhivery will arrive at your address tomorrow (Apr 20) between 9 AM–12 PM to collect Order #WC204857.', time:'2 days ago', unread:false, action:'orders'},
+  {id:7, icon:'📢', bg:'#f0e8f5', title:'WeaveConnect Update', body:'New feature: Buyers can now request custom color combinations directly on your product page!', time:'3 days ago', unread:false, action:''},
+  {id:8, icon:'🏅', bg:'var(--gl)', title:'GI Certificate renewed', body:'Your Pochampally Ikat GI certification has been renewed for 2026–27. Certificate available for download.', time:'5 days ago', unread:false, action:''},
+];
+
+function renderWeaverNotifs() {
+  const feed = document.getElementById('wnotif-feed');
+  if (!feed) return;
+  feed.innerHTML = WNOTIFS.map(n => `
+    <div class="nitem ${n.unread ? 'unread' : ''}" onclick="wNotifClick(${n.id},'${n.action}')">
+      <div class="nicon" style="background:${n.bg};position:relative">
+        ${n.icon}
+        ${n.unread ? `<span style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--s);border-radius:50%;border:2px solid var(--ww)"></span>` : ''}
+      </div>
+      <div style="flex:1">
+        <div class="ntitle">${n.title} ${n.unread ? '<span style="background:var(--s);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle">NEW</span>' : ''}</div>
+        <div class="nmeta">${n.body}</div>
+        <div class="ntime">${n.time}</div>
+      </div>
+    </div>`).join('');
+  const unread = WNOTIFS.filter(n => n.unread).length;
+  const dot = document.getElementById('wnotif-dot');
+  if (dot) { dot.textContent = unread; dot.style.display = unread > 0 ? 'inline-flex' : 'none'; }
+}
+
+function wNotifClick(id, action) {
+  const n = WNOTIFS.find(x => x.id === id);
+  if (n) n.unread = false;
+  renderWeaverNotifs();
+  const navItems = document.querySelectorAll('#scr-weaver .dni');
+  if (action === 'orders') weaverNav('orders', navItems[2]);
+  else if (action === 'wchat') weaverNav('wchat', navItems[4]);
+  else if (action === 'earnings') weaverNav('earnings', navItems[6]);
+  else if (action === 'products') weaverNav('products', navItems[1]);
+}
+
+function markWeaverNotifsRead() {
+  WNOTIFS.forEach(n => n.unread = false);
+  renderWeaverNotifs();
+  showToast('✅ All notifications marked as read');
+}
+function buyerNav(panel, el) {
+  // Hide all buyer panels
+  document.querySelectorAll('#scr-buyer .panel').forEach(p => p.classList.remove('on'));
+  // Show target panel
+  const target = document.getElementById('buyer-' + panel);
+  if (target) target.classList.add('on');
+  // Update sidebar active state
+  document.querySelectorAll('#scr-buyer .dni').forEach(i => i.classList.remove('on'));
+  if (el) el.classList.add('on');
+  // Special inits
+  if (panel === 'track') setTimeout(() => renderTracking(currentOrderIdx), 30);
+  if (panel === 'notif') renderNotifFeed();
+}
+
+/* ═══════════════════════════════════
+   NOTIFICATION TOGGLES
+═══════════════════════════════════ */
+function toggleNtog(el) {
+  el.classList.toggle('on');
+  const label = el.getAttribute('data-label') || 'setting';
+  const isOn = el.classList.contains('on');
+  showToast(isOn ? `🔔 ${label.replace(/-/g,' ')} notifications ON` : `🔕 ${label.replace(/-/g,' ')} notifications OFF`);
+}
+
+const NOTIFS = [
+  {id:1, icon:'🚚', bg:'var(--tl)', title:'Your order is in transit!', body:'Pochampally Ikat Silk is at Nagpur Hub, moving to Mumbai. ETA: Apr 16', time:'2 hrs ago', unread:true, action:'track'},
+  {id:2, icon:'💬', bg:'var(--sl)', title:'Lalitha Devi replied', body:'"Your saree is packed and handed to Delhivery! Wishing you happiness wearing it 🥻"', time:'3 hrs ago', unread:true, action:'chat'},
+  {id:3, icon:'📦', bg:'var(--gl)', title:'Order accepted!', body:'Venkat Rao has accepted your Telia Rumal order. Weaving begins today.', time:'6 hrs ago', unread:true, action:'orders'},
+  {id:4, icon:'✅', bg:'var(--tl)', title:'Order delivered!', body:'Your Gadwal Pure Silk Saree was delivered successfully. Please rate your experience.', time:'Yesterday', unread:false, action:'orders'},
+  {id:5, icon:'💳', bg:'var(--gl)', title:'Payment confirmed', body:'₹2,800 paid successfully for Telia Rumal Double Ikat via UPI.', time:'Yesterday', unread:false, action:'orders'},
+  {id:6, icon:'⭐', bg:'var(--sl)', title:'Rate your purchase', body:'How was the Gadwal Silk Saree from Savitri Devi? Share your review.', time:'2 days ago', unread:false, action:'orders'},
+  {id:7, icon:'🏷️', bg:'#f0e8f5', title:'Special offer: 15% off Gadwal Silk', body:'Use code WEAVE15 at checkout. Valid until Apr 20.', time:'2 days ago', unread:false, action:'search'},
+  {id:8, icon:'🪡', bg:'var(--sl)', title:'New product from Lalitha Devi', body:'Lalitha Devi just listed a new Pochampally Sico Saree – Natural Indigo & Red.', time:'3 days ago', unread:false, action:'search'},
+];
+
+function renderNotifFeed() {
+  const feed = document.getElementById('notif-feed');
+  if (!feed) return;
+  feed.innerHTML = NOTIFS.map(n => `
+    <div class="nitem ${n.unread ? 'unread' : ''}" onclick="notifClick(${n.id},'${n.action}')">
+      <div class="nicon ${n.unread ? 'unread' : ''}" style="background:${n.bg}">${n.icon}</div>
+      <div style="flex:1">
+        <div class="ntitle">${n.title} ${n.unread ? '<span style="background:var(--s);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle">NEW</span>' : ''}</div>
+        <div class="nmeta">${n.body}</div>
+        <div class="ntime">${n.time}</div>
+      </div>
+    </div>`).join('');
+  // update badge count
+  const unread = NOTIFS.filter(n => n.unread).length;
+  const dot = document.getElementById('notif-dot');
+  if (dot) { dot.textContent = unread; dot.style.display = unread > 0 ? 'inline-flex' : 'none'; }
+}
+
+function notifClick(id, action) {
+  // mark as read
+  const n = NOTIFS.find(x => x.id === id);
+  if (n) n.unread = false;
+  renderNotifFeed();
+  // navigate
+  if (action === 'track') buyerNav('track', document.querySelectorAll('#scr-buyer .dni')[2]);
+  else if (action === 'chat') buyerNav('chat', document.querySelectorAll('#scr-buyer .dni')[3]);
+  else if (action === 'orders') buyerNav('orders', document.querySelectorAll('#scr-buyer .dni')[0]);
+  else if (action === 'search') { show('search'); }
+}
+
+function markAllRead() {
+  NOTIFS.forEach(n => n.unread = false);
+  renderNotifFeed();
+  showToast('✅ All notifications marked as read');
+}
+</script>
+</body>
+</html>
